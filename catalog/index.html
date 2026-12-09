@@ -135,6 +135,7 @@ main{max-width:1100px;margin:0 auto;padding:6px 0 30px}
 .made-note{margin:14px 16px 0;background:#FBF6EA;border:1px solid #E9D6A6;border-left:4px solid var(--gold);border-radius:12px;padding:12px 14px;font-size:13px;line-height:1.5;color:#4A4F55}
 .made-note b{color:var(--ink)}
 .vary{margin:10px 16px 0;text-align:center;font-size:12px;color:var(--muted);font-style:italic}
+.card.hl,.prod.hl{box-shadow:0 0 0 3px var(--gold),0 6px 20px rgba(44,51,59,.15)}
 /* footer */
 footer{background:var(--slate);color:#DCE0E3;text-align:center;margin-top:34px;border-top:3px solid var(--gold);
   padding:24px 20px calc(24px + env(safe-area-inset-bottom))}
@@ -235,7 +236,8 @@ footer small{display:block;font-size:12px;line-height:1.6}
 <script>
 const WA = "17728679776";
 const waLink = (msg) => "https://wa.me/" + WA + "?text=" + encodeURIComponent(msg);
-const orderMsg = (code, name) => `Hi! I'd like to order ${code}${name ? " – " + name : ""} from your catalog.`;
+const itemUrl = (code) => "https://libertydesigner.github.io/p/" + code + "/";
+const orderMsg = (code, name) => `Hi! I'd like to order ${code}${name ? " – " + name : ""} from your catalog.\n${itemUrl(code)}`;
 const IMG = "img/";
 
 /* ---------- catalog data ----------
@@ -309,7 +311,7 @@ visible.forEach(line => {
   let body = "";
   if (line.type === "pet") {
     let lastG = ""; body = `<div class="pet-grid">` + line.items.map(p => { const g = p.group !== lastG ? `<div class="pet-group">${esc(p.group)}</div>` : ""; lastG = p.group; return g + `
-      <article class="prod">
+      <article class="prod" id="item-${esc(p.code)}">
         <div class="prod-head"><h3>${esc(p.code)} ${esc(p.name)}</h3><p>${esc(p.sub||"")}</p></div>
         <div class="prod-photos">
           ${photo(p.code+"-A", p.name, "a", p.code+"-A", "bl")}
@@ -317,13 +319,13 @@ visible.forEach(line => {
           ${photo(p.code+"-C", p.name, "", p.code+"-C", "bl")}
         </div>
         <div class="prod-foot">
-          <a class="order" href="${waLink(`Hi! I'd like to order ${p.code} – ${p.name}. Design: `)}" target="_blank" rel="noopener">${waIcon} Order ${esc(p.code)}</a>
+          <a class="order" href="${waLink(`Hi! I'd like to order ${p.code} – ${p.name}.\nDesign (A, B or C): \n${itemUrl(p.code)}`)}" target="_blank" rel="noopener">${waIcon} Order ${esc(p.code)}</a>
           ${p.nums===false?"":`<small>Photos with numbers? Send the code + number, e.g. ${esc(p.code)}-B2</small>`}
         </div>
       </article>`; }).join("") + `</div>`;
   } else {
     body = `<div class="grid">` + line.items.map(([code, name]) => `
-      <article class="card">
+      <article class="card" id="item-${esc(code)}">
         ${photo(code, name, line.wide ? "contain" : "")}
         <div class="meta"><h3>${esc(name)}</h3>
           <a class="order" href="${waLink(orderMsg(code, name))}" target="_blank" rel="noopener">${waIcon} Order ${esc(code)}</a></div>
@@ -372,6 +374,10 @@ chipEls.forEach(c => c.addEventListener("click", e => {
   history.replaceState(null, "", "#" + c.dataset.id);
 }));
 setActive(sectionNow());
+if (location.hash) {
+  const t = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+  if (t) requestAnimationFrame(() => { scrollTo({top: t.getBoundingClientRect().top + scrollY - 112}); t.classList.add("hl"); setActive(sectionNow()); });
+}
 
 /* ---------- lightbox with pinch / double-tap zoom ---------- */
 const lb = $("#lb"), stage = $("#lbStage"), lbImg = $("#lbImg");
