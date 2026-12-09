@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Product Catalog · Liberty Designers</title>
+<meta name="description" content="Custom CNC-carved signs, pet furniture and woodwork, handmade in Port St. Lucie, FL. Pick a code and order on WhatsApp.">
+<meta name="theme-color" content="#4E5860">
+<meta property="og:title" content="Liberty Designers · Product Catalog">
+<meta property="og:description" content="Custom signs, pet furniture and woodwork made in Port St. Lucie, FL. Pick a code and send it to us.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://libertydesigner.github.io/catalog/">
+<meta property="og:image" content="https://libertydesigner.github.io/assets/apple-touch-icon.png">
+<link rel="icon" href="/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --slate:#4E5860; --slate-d:#434C53; --gold:#D9AD4F; --gold-d:#C29637; --ink:#2C333B;
+  --paper:#FAF8F3; --card:#fff; --line:#E8E3D7; --muted:#6B737A;
+  --ease:cubic-bezier(.2,.8,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:120px}
+body{font-family:Montserrat,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased;line-height:1.45}
+img{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+
+/* ---------- top bar ---------- */
+.topbar{position:sticky;top:0;z-index:30;background:var(--slate);border-bottom:3px solid var(--gold);
+  padding:calc(8px + env(safe-area-inset-top)) 16px 8px;display:flex;align-items:center;gap:12px}
+.topbar .back{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;color:#fff;text-decoration:none;flex:none}
+.topbar .back:active{background:rgba(255,255,255,.12)}
+.topbar img{height:34px;width:auto}
+.topbar .wa-mini{margin-left:auto;display:flex;align-items:center;gap:6px;background:var(--gold);color:var(--ink);
+  font-weight:700;font-size:13px;padding:8px 12px;border-radius:999px;text-decoration:none;flex:none}
+.topbar .wa-mini:active{transform:scale(.96)}
+
+/* ---------- hero ---------- */
+.hero{background:var(--slate);color:#fff;text-align:center;padding:28px 20px 34px;position:relative;overflow:hidden}
+.hero .logo{width:min(320px,80%);margin:0 auto 18px}
+.hero h1{font-weight:800;font-size:30px;letter-spacing:.06em;text-transform:uppercase}
+.hero .pill{display:inline-block;margin-top:12px;background:var(--gold);color:var(--ink);font-weight:700;font-size:12px;
+  letter-spacing:.06em;text-transform:uppercase;padding:7px 14px;border-radius:999px}
+.hero p{margin-top:12px;font-size:14px;color:#DCE0E3}
+
+/* how to order */
+.how{max-width:980px;margin:-18px auto 0;padding:0 16px;position:relative;z-index:2}
+.how-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 16px;
+  box-shadow:0 6px 20px rgba(44,51,59,.08)}
+.how-card h2{font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--slate);text-align:center;margin-bottom:14px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.step{text-align:center}
+.step b{display:grid;place-items:center;width:34px;height:34px;margin:0 auto 8px;border-radius:50%;background:var(--gold);
+  color:var(--ink);font-weight:800;font-size:15px;border:2px solid #fff;box-shadow:0 0 0 1px var(--gold)}
+.step span{display:block;font-size:12px;font-weight:600;line-height:1.3}
+.step small{display:block;font-size:11px;color:var(--muted);margin-top:3px}
+.step code{font-family:inherit;font-weight:800;color:var(--slate)}
+
+/* chips nav */
+.chips{position:sticky;top:calc(53px + env(safe-area-inset-top));z-index:20;background:rgba(250,248,243,.94);
+  backdrop-filter:saturate(1.4) blur(8px);-webkit-backdrop-filter:saturate(1.4) blur(8px);
+  border-bottom:1px solid var(--line);margin-top:18px}
+.chips-in{max-width:1100px;margin:0 auto;display:flex;gap:8px;overflow-x:auto;padding:10px 16px;scrollbar-width:none}
+.chips-in::-webkit-scrollbar{display:none}
+.chip{flex:none;font-size:13px;font-weight:600;padding:8px 14px;border-radius:999px;border:1px solid var(--line);
+  background:#fff;color:var(--ink);text-decoration:none;white-space:nowrap;transition:background .2s,color .2s,border-color .2s}
+.chip.on{background:var(--slate);color:#fff;border-color:var(--slate)}
+
+/* ---------- line sections ---------- */
+main{max-width:1100px;margin:0 auto;padding:6px 0 30px}
+.line{margin-top:26px}
+.band{background:var(--slate);display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:12px 16px;border-bottom:3px solid var(--gold)}
+@media(min-width:1100px){.band{border-radius:14px 14px 0 0}}
+.band h2{color:var(--gold);font-weight:500;font-size:18px;letter-spacing:.08em;text-transform:uppercase}
+.band img{height:26px;width:auto;opacity:.95}
+.line-head{padding:14px 16px 4px;text-align:center}
+.line-head p{font-size:14px;color:var(--muted);max-width:640px;margin:0 auto}
+.size{display:inline-block;margin-top:8px;background:var(--gold);color:var(--ink);font-weight:700;font-size:11px;
+  letter-spacing:.05em;text-transform:uppercase;padding:6px 12px;border-radius:999px}
+
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;padding:14px 16px 0}
+@media(min-width:640px){.grid{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:960px){.grid{grid-template-columns:repeat(4,1fr);gap:16px}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;
+  box-shadow:0 1px 2px rgba(44,51,59,.05)}
+.ph{position:relative;aspect-ratio:1/1;background:#F1EDE4;overflow:hidden;cursor:zoom-in;width:100%;padding:0;text-align:left}
+.ph img{width:100%;height:100%;object-fit:cover;transition:transform .35s var(--ease)}
+.ph.contain img{object-fit:contain}
+@media(hover:hover){.ph:hover img{transform:scale(1.04)}}
+.code{position:absolute;left:5px;top:3px;background:var(--ink);color:#fff;font-weight:800;font-size:12px;
+  letter-spacing:.04em;padding:6px 10px;min-width:46px;text-align:center;border-radius:999px;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.zoom-hint{position:absolute;right:8px;bottom:8px;width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.88);
+  display:grid;place-items:center;color:var(--ink)}
+.meta{padding:10px 10px 12px;display:flex;flex-direction:column;gap:8px;flex:1}
+.meta h3{font-size:13px;font-weight:700;line-height:1.3}
+.order{margin-top:auto;display:flex;align-items:center;justify-content:center;gap:6px;background:var(--slate);color:#fff;
+  font-size:12px;font-weight:700;padding:9px 8px;border-radius:10px;text-decoration:none;transition:transform .15s var(--ease),background .2s}
+.order:active{transform:scale(.97)}
+@media(hover:hover){.order:hover{background:var(--slate-d)}}
+
+/* pet product blocks (A hero + B/C) */
+.prod{margin:16px 16px 0;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.prod-head{padding:14px 14px 10px}
+.prod-head h3{font-size:18px;font-weight:800;letter-spacing:.02em;text-transform:uppercase;line-height:1.15}
+.prod-head p{font-size:13px;color:var(--muted);margin-top:4px}
+.prod-photos{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:0 6px}
+.prod-photos .ph{border-radius:10px}
+.prod-photos .ph.a{grid-column:1/-1;aspect-ratio:4/3}
+.prod-foot{padding:10px 14px 14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.prod-foot .order{flex:1;min-width:150px}
+.prod-foot small{width:100%;font-size:11px;color:var(--muted)}
+@media(min-width:800px){.pet-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 4px}}
+
+/* custom line intro */
+.custom-cta{margin:14px 16px 0;background:linear-gradient(135deg,#fff,#FBF6EA);border:1px solid #EFE2C2;border-radius:14px;padding:14px;text-align:center}
+.custom-cta b{display:block;font-size:16px;font-weight:800;color:var(--slate)}
+.custom-cta span{display:block;font-size:13px;color:var(--muted);margin-top:4px}
+.custom-cta a{display:inline-flex;margin-top:10px;background:var(--gold);color:var(--ink);font-weight:700;font-size:13px;padding:9px 16px;border-radius:999px;text-decoration:none}
+
+/* footer */
+footer{background:var(--slate);color:#DCE0E3;text-align:center;margin-top:34px;border-top:3px solid var(--gold);
+  padding:24px 20px calc(24px + env(safe-area-inset-bottom))}
+footer img{width:46px;margin:0 auto 10px}
+footer .contact{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:12px 0}
+footer .contact a{font-size:13px;font-weight:600;color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.25);padding:7px 12px;border-radius:999px}
+footer small{display:block;font-size:12px;line-height:1.6}
+
+/* ---------- lightbox ---------- */
+.lb{position:fixed;inset:0;z-index:100;background:#15191D;display:none;flex-direction:column;
+  opacity:0;transition:opacity .2s ease}
+.lb.open{display:flex}
+.lb.show{opacity:1}
+.lb-top{display:flex;align-items:center;justify-content:space-between;padding:calc(10px + env(safe-area-inset-top)) 12px 10px;color:#fff}
+.lb-top .lb-code{background:var(--gold);color:var(--ink);font-weight:800;font-size:13px;padding:5px 10px;border-radius:999px}
+.lb-top .lb-name{font-size:13px;font-weight:600;margin-left:10px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lb-close{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:#fff;background:rgba(255,255,255,.1);flex:none}
+.lb-stage{flex:1;position:relative;overflow:hidden;touch-action:none;display:grid;place-items:center}
+.lb-stage img{max-width:100%;max-height:100%;object-fit:contain;transform-origin:0 0;will-change:transform;user-select:none;-webkit-user-drag:none}
+.lb-tip{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);font-size:11px;color:rgba(255,255,255,.6);pointer-events:none;white-space:nowrap}
+.lb-bar{display:flex;gap:10px;padding:10px 12px calc(12px + env(safe-area-inset-bottom))}
+.lb-bar button,.lb-bar a{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:700;font-size:14px;
+  padding:13px 10px;border-radius:12px;text-decoration:none}
+.lb-save{background:#fff;color:var(--ink)}
+.lb-order{background:var(--gold);color:var(--ink)}
+.toast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(10px);background:#fff;color:var(--ink);
+  font-size:13px;font-weight:600;padding:10px 14px;border-radius:10px;opacity:0;transition:all .25s var(--ease);z-index:120;pointer-events:none;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="back" href="/" aria-label="Back to Liberty Designers links">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg>
+  </a>
+  <img src="/assets/logo.png" alt="Liberty Designers">
+  <a class="wa-mini" id="waTop" href="#" target="_blank" rel="noopener">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.5 12.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5 2.5 1 3 .8 3.6.8.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.2-.3-.2-.6-.4z"/></svg>
+    Order
+  </a>
+</header>
+
+<section class="hero">
+  <img class="logo" src="/assets/logo.png" alt="Liberty Designers">
+  <h1>Product Catalog</h1>
+  <span class="pill">Custom CNC-carved woodwork</span>
+  <p>Made to order in Port St. Lucie, FL · Custom text available</p>
+</section>
+
+<section class="how" aria-label="How to order">
+  <div class="how-card">
+    <h2>How to order</h2>
+    <div class="steps">
+      <div class="step"><b>1</b><span>Pick the photo code</span><small>e.g. <code>J1</code> or <code>P3-B2</code></small></div>
+      <div class="step"><b>2</b><span>Send it on WhatsApp</span><small>Tap "Order" on any piece</small></div>
+      <div class="step"><b>3</b><span>We make it, you pick up</span><small>Pay at pickup · cash or Zelle</small></div>
+    </div>
+  </div>
+</section>
+
+<nav class="chips" aria-label="Product lines"><div class="chips-in" id="chips"></div></nav>
+
+<main id="lines"></main>
+
+<footer>
+  <img src="/assets/icon.png" alt="">
+  <strong style="color:var(--gold);letter-spacing:.08em">LET'S CREATE SOMETHING TOGETHER</strong>
+  <div class="contact">
+    <a href="https://wa.me/17728679776" target="_blank" rel="noopener">WhatsApp</a>
+    <a href="https://www.instagram.com/libertydesigners.usa" target="_blank" rel="noopener">@libertydesigners.usa</a>
+    <a href="https://www.facebook.com/libertydesigners" target="_blank" rel="noopener">Facebook</a>
+    <a href="tel:+17728679776">(772) 867-9776</a>
+  </div>
+  <small>Made to order in Port St. Lucie, FL · Pickup only<br>Prices and sizes vary by project — send us the code for a quote<br>© Liberty Designers</small>
+</footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer">
+  <div class="lb-top">
+    <span class="lb-code" id="lbCode"></span>
+    <span class="lb-name" id="lbName"></span>
+    <button class="lb-close" id="lbClose" aria-label="Close">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <div class="lb-stage" id="lbStage"><img id="lbImg" alt=""><span class="lb-tip">Double-tap or pinch to zoom</span></div>
+  <div class="lb-bar">
+    <button class="lb-save" id="lbSave">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>
+      Save photo
+    </button>
+    <a class="lb-order" id="lbOrder" href="#" target="_blank" rel="noopener">Order on WhatsApp</a>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const WA = "17728679776";
+const waLink = (msg) => "https://wa.me/" + WA + "?text=" + encodeURIComponent(msg);
+const orderMsg = (code, name) => `Hi! I'd like to order ${code}${name ? " – " + name : ""} from your catalog.`;
+const IMG = "img/";
+
+/* ---------- catalog data ----------
+   type "grid": one photo per code.
+   type "pet":  products with photos A (hero), B and C.  */
+const LINES = [
+  { id:"pet", name:"Pet Line", type:"pet",
+    intro:"Personalized pieces for the pets you love — every design can carry your pet's name.",
+    items:[] },
+  { id:"christmas", name:"Christmas Collection", type:"grid", size:'Round signs: 17.5" diameter',
+    items:[
+      ["J1","Merry Christmas"],["J2","Joy to the World"],["J3","O Holy Night"],["J4","Peace on Earth"],
+      ["J5","Home for the Holidays"],["J6","Jesus Is the Reason for the Season"],["J7","Let It Snow"],["J8","Believe"],
+      ["J9","Season's Greetings"],["J10","All Is Calm, All Is Bright"],["J11","Christmas Begins with Christ"],["J12","Warm Wishes"]]},
+  { id:"faith", name:"Faith & Scripture", type:"grid", size:'Round: 17.5" diameter · Shapes: 17.5" tall',
+    items:[
+      ["A1","As for Me and My House"],["B1","Bless This Home"],["B2","Be Still & Know"],["B3","Amazing Grace"],
+      ["B4","It Is Well with My Soul"],["C1","Bless This Home – House Shape"],["C2","Be Still & Know – Arch"],["C4","Faith Cross"],
+      ["D1","Let Your Faith Be Bigger Than Your Fear"],["D2","God Bless America"],["D5","The Lord Is My Shepherd"],["E1","Faith, Hope, Love"],
+      ["E2","Give Thanks to the Lord"],["F6","Blessed Beyond Measure"],["G5","Anchored in Faith"]]},
+  { id:"home", name:"Home & Family", type:"grid", size:'Round: 17.5" diameter · Shapes: 17.5" tall',
+    items:[
+      ["F1","Family Name Sign"],["D4","Family – Where Life Begins"],["E3","Love Grows Here"],["G4","Love You to the Moon & Back"],
+      ["B6","Home Sweet Home"],["C5","Home Sweet Home – Board Shape"],["D3","Welcome to Our Home"],["E6","Welcome Friends"],
+      ["G3","Stay a Little Longer"],["F2","Hope You Like Dogs"],["F3","Grill Master"],["F4","The 19th Hole"],
+      ["F5","Gone Fishing"],["G1","But First, Coffee"],["B5","Gather Here with Grateful Hearts"],["C3","Gather – Plaque"]]},
+  { id:"beach", name:"Beach & Florida", type:"grid", size:'Round: 17.5" diameter · Shapes: 17.5" tall',
+    items:[["C6","Sunshine State – Florida Shape"],["D6","Sunshine State"],["E4","Our Happy Place"],["E5","You, Me & the Sea"],["G2","Poolside Paradise"]]},
+  { id:"boat", name:"Boat & Dock Signs", type:"grid", size:"Your boat name, home port & coordinates", wide:true,
+    items:[["H1","Boat Sign – Harbor Navy"],["H2","Boat Sign – Coastal Rustic"]]},
+  { id:"custom", name:"Custom Line", type:"grid", custom:true,
+    intro:"Have a different idea? We make pieces in any size, shape, color or material — CNC carving, laser engraving, 3D printing and epoxy resin.",
+    items:[
+      ["CL1","Custom Engraved Wood Sign"],["CL2","Bible Verse Wood Sign"],["CL3","Custom Restaurant Table Numbers"],
+      ["CL4","Custom Business Sign"],["CL5","Custom Charcuterie Board"],["CL6","Custom Sign with Bottle Opener"],["CL7","Custom Cutting Board"]]}
+];
+
+/* ---------- render ---------- */
+const $ = (s, el=document) => el.querySelector(s);
+const esc = (s) => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const zoomIcon = '<span class="zoom-hint" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></svg></span>';
+const waIcon = '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg>';
+
+function photo(code, name, cls="", label=code){
+  return `<button class="ph ${cls}" data-code="${esc(label)}" data-name="${esc(name)}" data-src="${IMG}${esc(code)}.webp" aria-label="View ${esc(label)} larger">
+    <img src="${IMG}${esc(code)}.webp" alt="${esc(label)} – ${esc(name)}" loading="lazy" decoding="async">
+    <span class="code">${esc(label)}</span>${zoomIcon}</button>`;
+}
+
+const main = $("#lines"), chips = $("#chips");
+const visible = LINES.filter(l => l.items.length);
+visible.forEach(line => {
+  chips.insertAdjacentHTML("beforeend", `<a class="chip" href="#${line.id}" data-id="${line.id}">${esc(line.name)}</a>`);
+  let body = "";
+  if (line.type === "pet") {
+    body = `<div class="pet-grid">` + line.items.map(p => `
+      <article class="prod">
+        <div class="prod-head"><h3>${esc(p.code)} ${esc(p.name)}</h3><p>${esc(p.sub||"")}</p></div>
+        <div class="prod-photos">
+          ${photo(p.code+"-A", p.name, "a", p.code+"-A")}
+          ${photo(p.code+"-B", p.name, "", p.code+"-B")}
+          ${photo(p.code+"-C", p.name, "", p.code+"-C")}
+        </div>
+        <div class="prod-foot">
+          <a class="order" href="${waLink(`Hi! I'd like to order ${p.code} – ${p.name}. Design: (A, B or C)`)}" target="_blank" rel="noopener">${waIcon} Order ${esc(p.code)}</a>
+          <small>Photos with numbers? Send the code + number, e.g. ${esc(p.code)}-B2</small>
+        </div>
+      </article>`).join("") + `</div>`;
+  } else {
+    body = `<div class="grid">` + line.items.map(([code, name]) => `
+      <article class="card">
+        ${photo(code, name, line.wide ? "contain" : "")}
+        <div class="meta"><h3>${esc(name)}</h3>
+          <a class="order" href="${waLink(orderMsg(code, name))}" target="_blank" rel="noopener">${waIcon} Order ${esc(code)}</a></div>
+      </article>`).join("") + `</div>`;
+  }
+  main.insertAdjacentHTML("beforeend", `
+    <section class="line" id="${line.id}">
+      <div class="band"><h2>${esc(line.name)}</h2><img src="/assets/logo.png" alt=""></div>
+      ${(line.intro || line.size) ? `<div class="line-head">${line.intro?`<p>${esc(line.intro)}</p>`:""}${line.size?`<span class="size">${esc(line.size)}</span>`:""}</div>` : ""}
+      ${line.custom ? `<div class="custom-cta"><b>If you can imagine it, we can make it.</b><span>Send us your idea, a photo or a sketch — we'll create a free design for you.</span><a href="${waLink("Hi! I have a custom idea I'd like to talk about.")}" target="_blank" rel="noopener">Send my idea</a></div>` : ""}
+      ${body}
+    </section>`);
+});
+$("#waTop").href = waLink("Hi! I'm looking at your catalog and I'd like to order.");
+
+/* active chip on scroll */
+const chipEls = [...chips.querySelectorAll(".chip")];
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) {
+    chipEls.forEach(c => c.classList.toggle("on", c.dataset.id === e.target.id));
+    const on = chips.querySelector(".on"); if (on) on.scrollIntoView({inline:"center", block:"nearest", behavior:"smooth"});
+  }});
+}, {rootMargin:"-45% 0px -50% 0px"});
+document.querySelectorAll(".line").forEach(s => io.observe(s));
+
+/* ---------- lightbox with pinch / double-tap zoom ---------- */
+const lb = $("#lb"), stage = $("#lbStage"), lbImg = $("#lbImg");
+let cur = null, S = 1, X = 0, Y = 0, lastFocus = null;
+const pts = new Map(); let pinch0 = null, pan0 = null, lastTap = 0;
+
+function apply(anim){ lbImg.style.transition = anim ? "transform .25s cubic-bezier(.2,.8,.2,1)" : "none"; lbImg.style.transform = `translate(${X}px,${Y}px) scale(${S})`; }
+function base(){ const r = stage.getBoundingClientRect(), w = lbImg.offsetWidth, h = lbImg.offsetHeight; return {r, w, h, ox:(r.width-w)/2, oy:(r.height-h)/2}; }
+function reset(anim){ const b = base(); S = 1; X = b.ox; Y = b.oy; apply(anim); }
+function clamp(){
+  const b = base(), w = b.w*S, h = b.h*S;
+  X = w <= b.r.width ? (b.r.width-w)/2 : Math.min(0, Math.max(b.r.width-w, X));
+  Y = h <= b.r.height ? (b.r.height-h)/2 : Math.min(0, Math.max(b.r.height-h, Y));
+}
+function zoomAt(px, py, ns, anim){
+  ns = Math.min(5, Math.max(1, ns));
+  X = px - (px - X) * (ns / S); Y = py - (py - Y) * (ns / S); S = ns; clamp(); apply(anim);
+}
+function openLB(btn){
+  cur = {code:btn.dataset.code, name:btn.dataset.name, src:btn.dataset.src};
+  lastFocus = btn;
+  $("#lbCode").textContent = cur.code; $("#lbName").textContent = cur.name;
+  $("#lbOrder").href = waLink(orderMsg(cur.code, cur.name));
+  lbImg.alt = cur.code + " – " + cur.name;
+  lbImg.style.position = "absolute"; lbImg.style.left = "0"; lbImg.style.top = "0";
+  lb.classList.add("open"); document.body.style.overflow = "hidden";
+  lbImg.onload = () => reset(false);
+  lbImg.src = cur.src; if (lbImg.complete) reset(false);
+  requestAnimationFrame(() => lb.classList.add("show"));
+  history.pushState({lb:1}, "");
+  $("#lbClose").focus();
+}
+function closeLB(fromPop){
+  lb.classList.remove("show"); document.body.style.overflow = "";
+  setTimeout(() => lb.classList.remove("open"), 200);
+  if (!fromPop && history.state && history.state.lb) history.back();
+  if (lastFocus) lastFocus.focus({preventScroll:true});
+}
+document.addEventListener("click", e => { const b = e.target.closest(".ph"); if (b) openLB(b); });
+$("#lbClose").onclick = () => closeLB();
+addEventListener("popstate", () => { if (lb.classList.contains("open")) closeLB(true); });
+addEventListener("keydown", e => { if (e.key === "Escape" && lb.classList.contains("open")) closeLB(); });
+addEventListener("resize", () => { if (lb.classList.contains("open")) reset(false); });
+
+stage.addEventListener("pointerdown", e => {
+  stage.setPointerCapture(e.pointerId); pts.set(e.pointerId, {x:e.clientX, y:e.clientY});
+  const r = stage.getBoundingClientRect();
+  if (pts.size === 2) { const [a,b] = [...pts.values()]; pinch0 = {d:Math.hypot(a.x-b.x,a.y-b.y), s:S, cx:(a.x+b.x)/2-r.left, cy:(a.y+b.y)/2-r.top, X, Y}; pan0 = null; }
+  else if (pts.size === 1) {
+    pan0 = {x:e.clientX, y:e.clientY, X, Y, moved:false};
+    const now = Date.now();
+    if (now - lastTap < 300) { zoomAt(e.clientX-r.left, e.clientY-r.top, S > 1.05 ? 1 : 2.5, true); lastTap = 0; pan0 = null; }
+    else lastTap = now;
+  }
+});
+stage.addEventListener("pointermove", e => {
+  if (!pts.has(e.pointerId)) return;
+  pts.set(e.pointerId, {x:e.clientX, y:e.clientY});
+  if (pinch0 && pts.size === 2) {
+    const [a,b] = [...pts.values()], d = Math.hypot(a.x-b.x,a.y-b.y);
+    const ns = Math.min(5, Math.max(1, pinch0.s * d / pinch0.d));
+    X = pinch0.cx - (pinch0.cx - pinch0.X) * (ns / pinch0.s); Y = pinch0.cy - (pinch0.cy - pinch0.Y) * (ns / pinch0.s); S = ns; clamp(); apply(false);
+  } else if (pan0 && S > 1) {
+    X = pan0.X + e.clientX - pan0.x; Y = pan0.Y + e.clientY - pan0.y; pan0.moved = true; clamp(); apply(false);
+  }
+});
+const up = e => { pts.delete(e.pointerId); if (pts.size < 2) pinch0 = null; if (!pts.size) pan0 = null; };
+stage.addEventListener("pointerup", up); stage.addEventListener("pointercancel", up);
+stage.addEventListener("wheel", e => { e.preventDefault(); const r = stage.getBoundingClientRect(); zoomAt(e.clientX-r.left, e.clientY-r.top, S * (e.deltaY < 0 ? 1.15 : 0.87), false); }, {passive:false});
+
+/* save photo: share sheet on phones (Save Image), download elsewhere */
+function toast(t){ const el = $("#toast"); el.textContent = t; el.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove("on"), 2200); }
+$("#lbSave").onclick = async () => {
+  if (!cur) return;
+  const fname = `Liberty-Designers-${cur.code}.jpg`;
+  try {
+    // convert to JPEG so it saves to the photo gallery everywhere
+    const img = new Image(); img.src = cur.src; await img.decode();
+    const c = document.createElement("canvas"); c.width = img.naturalWidth; c.height = img.naturalHeight;
+    c.getContext("2d").drawImage(img, 0, 0);
+    const blob = await new Promise(r => c.toBlob(r, "image/jpeg", .92));
+    const file = new File([blob], fname, {type:"image/jpeg"});
+    if (navigator.canShare && navigator.canShare({files:[file]}) && matchMedia("(pointer:coarse)").matches) {
+      await navigator.share({files:[file], title:`Liberty Designers ${cur.code}`});
+      return;
+    }
+    const url = URL.createObjectURL(blob), a = document.createElement("a");
+    a.href = url; a.download = fname; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 4000); toast("Photo saved");
+  } catch (err) {
+    if (err && err.name === "AbortError") return;
+    toast("Press and hold the photo to save it");
+  }
+};
+</script>
+</body>
+</html>
