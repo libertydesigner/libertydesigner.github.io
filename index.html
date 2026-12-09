@@ -176,6 +176,10 @@ footer nav a{color:#fff;font-weight:600}
 .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
 .reveal.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+.totop{position:fixed;right:16px;bottom:calc(20px + env(safe-area-inset-bottom));z-index:35;width:46px;height:46px;border-radius:50%;background:var(--slate);color:#fff;display:grid;place-items:center;border:2px solid var(--gold);box-shadow:0 6px 18px rgba(0,0,0,.22);opacity:0;transform:translateY(12px) scale(.95);pointer-events:none;transition:opacity .2s cubic-bezier(.23,1,.32,1),transform .2s cubic-bezier(.23,1,.32,1)}
+.totop.on{opacity:1;transform:none;pointer-events:auto}
+.totop:active{transform:scale(.94)}
+@media(max-width:860px){.totop{bottom:calc(84px + env(safe-area-inset-bottom))}}
 </style>
 </head>
 <body>
@@ -342,6 +346,7 @@ footer nav a{color:#fff;font-weight:600}
   <button class="cancel" id="sheetCancel">Cancel</button>
 </div>
 
+<button class="totop" id="totop" aria-label="Back to top"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
 <script>
 const $ = s => document.querySelector(s);
 const PHONE = "+17728679776";
@@ -395,6 +400,11 @@ document.querySelectorAll(".reveal").forEach(el => io.observe(el));
   new IntersectionObserver(([en]) => { if (en.isIntersecting) restart(); else clearTimeout(t); }).observe(hero);
   restart();
 })();
+
+/* back to top */
+(() => { const b = document.getElementById("totop");
+  addEventListener("scroll", () => b.classList.toggle("on", scrollY > innerHeight * 1.5), {passive:true});
+  b.onclick = () => scrollTo({top:0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"}); })();
 </script>
 </body>
 </html>
