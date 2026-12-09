@@ -7,7 +7,7 @@
 <meta name="description" content="Custom CNC-carved signs, pet furniture and woodwork, handmade in Port St. Lucie, FL. Pick a code and order on WhatsApp.">
 <meta name="theme-color" content="#4E5860">
 <meta property="og:title" content="Liberty Designers · Product Catalog">
-<meta property="og:description" content="Custom signs, pet furniture and woodwork made in Port St. Lucie, FL. Pick a code and send it to us.">
+<meta property="og:description" content="Custom woodwork & personalized gifts — boards, signs, trays and pet pieces. Pick a code and send it to us on WhatsApp.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://libertydesigner.github.io/catalog/">
 <meta property="og:image" content="https://libertydesigner.github.io/assets/share-card.jpg">
@@ -132,6 +132,9 @@ main{max-width:1100px;margin:0 auto;padding:6px 0 30px}
 .custom-cta span{display:block;font-size:13px;color:var(--muted);margin-top:4px}
 .custom-cta a{display:inline-flex;margin-top:10px;background:var(--gold);color:var(--ink);font-weight:700;font-size:13px;padding:9px 16px;border-radius:999px;text-decoration:none}
 
+.made-note{margin:14px 16px 0;background:#FBF6EA;border:1px solid #E9D6A6;border-left:4px solid var(--gold);border-radius:12px;padding:12px 14px;font-size:13px;line-height:1.5;color:#4A4F55}
+.made-note b{color:var(--ink)}
+.vary{margin:10px 16px 0;text-align:center;font-size:12px;color:var(--muted);font-style:italic}
 /* footer */
 footer{background:var(--slate);color:#DCE0E3;text-align:center;margin-top:34px;border-top:3px solid var(--gold);
   padding:24px 20px calc(24px + env(safe-area-inset-bottom))}
@@ -180,7 +183,7 @@ footer small{display:block;font-size:12px;line-height:1.6}
   <img class="logo" src="/assets/logo.png" alt="Liberty Designers">
   <h1>Product Catalog</h1>
   <span class="pill">Custom CNC-carved woodwork</span>
-  <p>Made to order in Port St. Lucie, FL · Custom text available</p>
+  <p>Made to order in Port St. Lucie, FL · Every piece can be personalized</p>
 </section>
 
 <section class="how" aria-label="How to order">
@@ -207,7 +210,7 @@ footer small{display:block;font-size:12px;line-height:1.6}
     <a href="https://www.facebook.com/libertydesigners" target="_blank" rel="noopener">Facebook</a>
     <a href="tel:+17728679776">(772) 867-9776</a>
   </div>
-  <small>Made to order in Port St. Lucie, FL · Pickup only<br>Prices and sizes vary by project — send us the code for a quote<br>© Liberty Designers</small>
+  <small>Made to order in Port St. Lucie, FL · Pickup only<br>Handmade to order — wood, grain and colors may vary, so each piece is one of a kind.<br>Prices and sizes vary by project — send us the code for a quote<br>© Liberty Designers</small>
 </footer>
 
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer">
@@ -239,6 +242,15 @@ const IMG = "img/";
    type "grid": one photo per code.
    type "pet":  products with photos A (hero), B and C.  */
 const LINES = [
+  { id:"custom", name:"Custom Line", type:"grid", custom:true,
+    intro:"Have a different idea? We make pieces in any size, shape, color or material — CNC carving, laser engraving, 3D printing and epoxy resin.",
+    items:[
+      ["CL1","Custom Engraved Wood Sign"],["CL2","Custom Restaurant Table Numbers"],["CL3","Custom Business Sign"],
+      ["CL4","Custom Charcuterie Board"],["CL5","Custom Sign with Bottle Opener"],["CL6","Custom Cutting Board"],
+      ["CL7","Striped Cutting Board"],["CL8","Serving Board with Resin Inlay"],["CL9","Flower Snack Tray"],
+      ["CL10","Round Snack Tray"],["CL11","Oval Snack Tray"],["CL12","Pine Snack Tray"],["CL13","Honeycomb Tray"],
+      ["CL14","Cattle Cutting Board"],["CL15","Ranch Sign with Bottle Opener"],["CL16","Custom Ranch Sign"],
+      ["CL17","Custom Restaurant Sign"],["CL18","Round Logo Sign"],["CL19","Logo Bottle Opener"]]},
   { id:"pet", name:"Pet Line", type:"pet",
     intro:"Personalized pieces for the pets you love — every design can carry your pet's name.",
     items:[
@@ -274,12 +286,8 @@ const LINES = [
   { id:"beach", name:"Beach & Florida", type:"grid", size:'Round: 17.5" diameter · Shapes: 17.5" tall',
     items:[["C6","Sunshine State – Florida Shape"],["D6","Sunshine State"],["E4","Our Happy Place"],["E5","You, Me & the Sea"],["G2","Poolside Paradise"]]},
   { id:"boat", name:"Boat & Dock Signs", type:"grid", size:"Your boat name, home port & coordinates", wide:true,
-    items:[["H1","Boat Sign – Harbor Navy"],["H2","Boat Sign – Coastal Rustic"]]},
-  { id:"custom", name:"Custom Line", type:"grid", custom:true,
-    intro:"Have a different idea? We make pieces in any size, shape, color or material — CNC carving, laser engraving, 3D printing and epoxy resin.",
-    items:[
-      ["CL1","Custom Engraved Wood Sign"],["CL2","Custom Restaurant Table Numbers"],["CL3","Custom Business Sign"],
-      ["CL4","Custom Charcuterie Board"],["CL5","Custom Sign with Bottle Opener"],["CL6","Custom Cutting Board"]]}
+    items:[["H1","Boat Sign – Harbor Navy"],["H2","Boat Sign – Coastal Rustic"]]}
+
 ];
 
 /* ---------- render ---------- */
@@ -325,6 +333,7 @@ visible.forEach(line => {
     <section class="line" id="${line.id}">
       <div class="band"><h2>${esc(line.name)}</h2><img src="/assets/logo.png" alt=""></div>
       ${(line.intro || line.size) ? `<div class="line-head">${line.intro?`<p>${esc(line.intro)}</p>`:""}${line.size?`<span class="size">${esc(line.size)}</span>`:""}</div>` : ""}
+      ${line.custom ? `<div class="made-note"><b>Every piece is made to order.</b> These photos show past projects and styles — wood, colors, size and details can change to fit your idea, so your piece won't be an exact copy of the photo.</div>` : `<p class="vary">Handmade to order — wood, grain and colors may vary, making each piece one of a kind.</p>`}
       ${line.custom ? `<div class="custom-cta"><b>If you can imagine it, we can make it.</b><span>Send us your idea, a photo or a sketch — we'll create a free design for you.</span><a href="${waLink("Hi! I have a custom idea I'd like to talk about.")}" target="_blank" rel="noopener">Send my idea</a></div>` : ""}
       ${body}
     </section>`);
