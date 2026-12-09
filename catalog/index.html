@@ -29,7 +29,7 @@
   --ease:cubic-bezier(.2,.8,.2,1);
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:120px}
+html{scroll-padding-top:120px}
 body{font-family:Montserrat,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased;line-height:1.45}
 img{display:block;max-width:100%}
 a{color:inherit}
@@ -331,15 +331,38 @@ visible.forEach(line => {
 });
 $("#waTop").href = waLink("Hi! I'm looking at your catalog and I'd like to order.");
 
-/* active chip on scroll */
+/* active chip on scroll (moves only the chip bar sideways, never the page) */
 const chipEls = [...chips.querySelectorAll(".chip")];
-const io = new IntersectionObserver(entries => {
-  entries.forEach(e => { if (e.isIntersecting) {
-    chipEls.forEach(c => c.classList.toggle("on", c.dataset.id === e.target.id));
-    const on = chips.querySelector(".on"); if (on) on.scrollIntoView({inline:"center", block:"nearest", behavior:"smooth"});
-  }});
-}, {rootMargin:"-45% 0px -50% 0px"});
-document.querySelectorAll(".line").forEach(s => io.observe(s));
+let activeId = null, lockUntil = 0;
+function setActive(id){
+  if (!id || id === activeId) return;
+  activeId = id;
+  chipEls.forEach(c => c.classList.toggle("on", c.dataset.id === id));
+  const on = chips.querySelector(".on");
+  if (on) chips.scrollTo({left: on.offsetLeft - (chips.clientWidth - on.offsetWidth) / 2, behavior: "smooth"});
+}
+function sectionNow(){
+  const secs = [...document.querySelectorAll(".line")]; let cur = secs[0] && secs[0].id;
+  secs.forEach(sec => { if (sec.getBoundingClientRect().top <= 140) cur = sec.id; });
+  if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4 && secs.length) cur = secs[secs.length-1].id;
+  return cur;
+}
+let ticking = false;
+addEventListener("scroll", () => {
+  if (ticking || Date.now() < lockUntil) return;
+  ticking = true;
+  requestAnimationFrame(() => { setActive(sectionNow()); ticking = false; });
+}, {passive:true});
+chipEls.forEach(c => c.addEventListener("click", e => {
+  e.preventDefault();
+  const sec = document.getElementById(c.dataset.id); if (!sec) return;
+  setActive(c.dataset.id);
+  lockUntil = Date.now() + 1000;
+  const top = sec.getBoundingClientRect().top + scrollY - 112;
+  scrollTo({top, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"});
+  history.replaceState(null, "", "#" + c.dataset.id);
+}));
+setActive(sectionNow());
 
 /* ---------- lightbox with pinch / double-tap zoom ---------- */
 const lb = $("#lb"), stage = $("#lbStage"), lbImg = $("#lbImg");
