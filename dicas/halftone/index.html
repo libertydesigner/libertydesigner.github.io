@@ -131,7 +131,7 @@ td.r,th.r{text-align:right;white-space:nowrap}
 
 .xtra{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
 .xtra a{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600;text-decoration:none;color:var(--ink);min-height:36px}
-.xtra a::before{content:"";width:16px;height:16px;border-radius:50%;background:#D93A2B url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M6 4.5v7l5.5-3.5z' fill='%23fff'/%3E%3C/svg%3E") center/16px no-repeat;flex:none}
+.xtra a[href^="https://www.youtube"]::before,.xtra a[href^="https://www.vectric"]::before,.xtra a[href^="https://docs"]::before{content:"";width:16px;height:16px;border-radius:50%;background:#D93A2B url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M6 4.5v7l5.5-3.5z' fill='%23fff'/%3E%3C/svg%3E") center/16px no-repeat;flex:none}
 @media(hover:hover){.xtra a:hover{border-color:var(--gold)}}
 .xtra small{width:100%;font-size:12px;color:var(--muted)}
 .calc{background:#fff;border:2px solid var(--gold);border-radius:20px;padding:22px;margin-top:26px}
@@ -298,7 +298,7 @@ footer nav a{color:#fff;font-weight:600;text-decoration:none;font-family:Montser
         <li><span class="n">4</span><span><b>Negativo</b><span class="d">Inverta: o que é claro na foto precisa virar furo fundo na placa preta.</span></span></li>
       </ol>
       <p>No Aspire, importe a imagem no 2D View e use a ferramenta <b>Edit Picture</b> para ajustar brilho e contraste e, se quiser, uma borda esfumada. Para inverter, o mais simples é fazer antes, num editor como Canva, GIMP ou Photoshop.</p>
-      <div class="card sand" style="margin-top:18px"><b class="t">Quantos pontos o quadro terá?</b><p>Divida largura e altura pelo espaçamento. Um quadro de <b>60 × 90 cm</b> com pontos a cada <b>6 mm</b> tem cerca de <b>15.000 pontos</b>. Para um rosto ficar reconhecível, ele precisa ocupar algumas dezenas de pontos de largura.</p></div>
+      <div class="card sand" style="margin-top:18px"><b class="t">Quantos pontos o quadro terá?</b><p>Divida largura e altura pelo espaçamento. Um quadro de <b>60 × 90 cm</b> com pontos a cada <b>6 mm</b> tem cerca de <b>15.000 pontos</b>. Para um rosto ficar reconhecível, ele precisa ocupar algumas dezenas de pontos de largura.</p><p>A conta: <b>largura ÷ espaçamento</b> = pontos por linha; <b>altura ÷ (espaçamento × 0,87)</b> = número de linhas, porque as fileiras alternadas ficam mais juntas; pontos por linha × linhas = total.</p><div class="xtra"><a href="#calculadora" style="padding-left:14px">Fazer a conta na calculadora →</a></div></div>
     </section>
 
     <section class="sec" id="metodo-a">
