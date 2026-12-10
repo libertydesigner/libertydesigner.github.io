@@ -170,6 +170,41 @@ td.r,th.r{text-align:right;white-space:nowrap}
   .tbl td.long{display:block;text-align:left!important}
   .tbl td.long::before{display:block;max-width:none;margin-bottom:2px}
 }
+.rec{background:var(--gold);color:var(--ink);border-radius:14px;padding:16px;margin-top:18px}
+.rec small{display:block;font-weight:700;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.rec b{display:block;font-family:Montserrat,sans-serif;font-size:26px;line-height:1.15;margin-top:2px}
+.rec p{margin:6px 0 0;font-size:14px}
+.rec button{margin-top:10px;background:var(--ink);color:#fff;font-weight:800;font-size:14px;border-radius:999px;padding:10px 16px;min-height:44px}
+.sw{margin-top:16px;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.sw h4{font-family:Montserrat,sans-serif;font-size:14px;background:var(--slate);color:#fff;padding:10px 14px}
+.sw dl{display:grid;grid-template-columns:1fr auto;gap:0}
+.sw dt,.sw dd{padding:9px 14px;border-top:1px solid var(--line);font-size:14px}
+.sw dt{color:#4A525B}.sw dd{font-weight:700;text-align:right}
+.sw .grp{grid-column:1/-1;background:var(--sand);font-family:Montserrat,sans-serif;font-weight:800;font-size:12.5px;padding:8px 14px;border-top:1px solid var(--line)}
+.pbtn{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.pbtn button{flex:1;min-width:180px}
+.printhead{display:none}
+@media print{
+  body.printing header,body.printing .drawer,body.printing .hero,body.printing .toc,body.printing footer,body.printing .totop{display:none!important}
+  body.printing article > .sec:not(#tamanho){display:none!important}
+  body.printing #tamanho > *:not(.calc){display:none!important}
+  body.printing .calc > *:not(#cOut){display:none!important}
+  body.printing .calc{border:0;padding:0;margin:0}
+  body.printing .layout{display:block;padding:0}
+  body.printing .sec{border:0;padding:0;margin:0}
+  body.printing{background:#fff}
+  body.printing .printhead{display:flex!important;align-items:center;justify-content:space-between;border-bottom:3px solid #D9AD4F;padding-bottom:8px;margin-bottom:6px}
+  body.printing .printhead img{height:34px}
+  body.printing .pbtn,body.printing .rec button{display:none!important}
+  body.printing .sw dt,body.printing .sw dd{padding:4px 12px;font-size:12px}
+  body.printing .sw .grp{padding:4px 12px;font-size:11.5px}
+  body.printing .rec{padding:10px 14px;margin-top:8px}
+  body.printing .rec b{font-size:20px}
+  body.printing .warn li{padding:6px 10px;font-size:12px}
+  body.printing .note{font-size:11px}
+  .rec,.sw h4,.sw .grp,.printhead{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+}
 footer{background:var(--slate);color:#DCE0E3;border-top:3px solid var(--gold);padding:30px 0 calc(30px + env(safe-area-inset-bottom));text-align:center;font-size:13px}
 footer img{height:36px;margin:0 auto 12px}
 footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 16px;margin:12px 0}
@@ -446,7 +481,8 @@ footer nav a{color:#fff;font-weight:600;text-decoration:none;font-family:Montser
             <select id="cA"><option value="90">90°</option><option value="60">60°</option><option value="30">30°</option></select><small>Ex.: 90° é o mais comum.</small></div>
           <div class="fld"><label for="cS">Segundos por ponto (opcional)</label><input id="cS" type="number" inputmode="decimal" min="0.2" step="any" placeholder="ex.: 2"><small>Ex.: 2 s. Ajuste depois de medir na sua máquina.</small></div>
         </div>
-        <div id="cOut" aria-live="polite"><div class="empty">Preencha largura e altura para ver o resultado.</div></div>
+        <button type="button" class="cta" id="cGo" style="width:100%;margin-top:18px">Calcular</button>
+        <div id="cOut" aria-live="polite" tabindex="-1" style="scroll-margin-top:80px"></div>
       </div>
       <div class="dark"><b class="t">Não esqueça da profundidade mínima</b><p>O menor ponto precisa atravessar a tinta para aparecer. Se a camada for grossa, os pontos das áreas escuras somem. Mais um motivo para usar demãos finas e cortar a peça de teste.</p></div>
     </section>
@@ -567,11 +603,12 @@ document.querySelectorAll(".tbl table").forEach(t => {
 /* calculadora de halftone */
 (() => {
   const $ = id => document.getElementById(id);
-  let unit = "cm";
+  let unit = "cm", shown = false;
   const ex = {cm:{w:"60",h:"90",tw:"Ex.: 60 cm de largura.",th:"Ex.: 90 cm de altura."},in:{w:"24",h:"36",tw:"Ex.: 24 in de largura.",th:"Ex.: 36 in de altura."}};
   const nf = (v,d=1) => v.toLocaleString("pt-BR",{minimumFractionDigits:d,maximumFractionDigits:d});
   const len = mm => unit === "cm" ? nf(mm,1) + " mm" : nf(mm/25.4,3) + " in";
-  const both = mm => unit === "cm" ? nf(mm/25.4,3) + " in" : nf(mm,1) + " mm";
+  const alt = mm => unit === "cm" ? nf(mm/25.4,3) + " in" : nf(mm,1) + " mm";
+  const size = mm => unit === "cm" ? nf(mm/10,1).replace(",0","") + " cm" : nf(mm/25.4,1).replace(",0","") + " in";
   document.querySelectorAll(".seg button").forEach(b => b.addEventListener("click", () => {
     const prev = unit; unit = b.dataset.unit; if (prev === unit) return;
     document.querySelectorAll(".seg button").forEach(x => x.setAttribute("aria-pressed", x === b));
@@ -579,49 +616,82 @@ document.querySelectorAll(".tbl table").forEach(t => {
     ["cW","cH"].forEach(id => { const el = $(id); if (el.value) el.value = +(parseFloat(el.value)*f).toFixed(unit==="in"?1:0); });
     $("cW").placeholder = "ex.: " + ex[unit].w; $("cH").placeholder = "ex.: " + ex[unit].h;
     $("cWh").textContent = ex[unit].tw; $("cHh").textContent = ex[unit].th;
-    calc();
+    if (shown) calc();
   }));
-  $("cD").addEventListener("change", () => { $("cN").style.display = $("cD").value === "custom" ? "block" : "none"; calc(); });
-  ["cW","cH","cN","cA","cS"].forEach(id => $(id).addEventListener("input", calc));
+  $("cD").addEventListener("change", () => { $("cN").style.display = $("cD").value === "custom" ? "block" : "none"; if (shown) calc(); });
+  ["cW","cH","cN","cA","cS"].forEach(id => $(id).addEventListener("input", () => { if (shown) calc(); }));
+  $("cA").addEventListener("change", () => { if (shown) calc(); });
+  $("cGo").addEventListener("click", () => {
+    document.activeElement && document.activeElement.blur();
+    shown = calc();
+    const o = $("cOut");
+    o.scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start"});
+    try { gtag("event", "calculator_use", {unit}); } catch (_) {}
+  });
+  function recFor(dot, depth90){
+    if (dot < 3) return {a:60, why:"Pontos pequenos (até 3 mm): o bit de 60° desce mais fundo e perdoa melhor placa torta e erro de zero."};
+    if (dot < 4.5) return {a:0, why:"Pontos médios (3 a 4,5 mm): 60° e 90° funcionam bem. O 60° perdoa mais erro de altura; o 90° corta mais rápido."};
+    return {a:90, why:"Pontos grandes (acima de 4,5 mm): o 90° faz o ponto com furo raso e corte mais rápido."};
+  }
   function calc(){
     const k = unit === "cm" ? 10 : 25.4;
     const W = parseFloat($("cW").value) * k, H = parseFloat($("cH").value) * k;
     const out = $("cOut");
-    if (!(W > 0 && H > 0)) { out.innerHTML = '<div class="empty">Preencha largura e altura para ver o resultado.</div>'; return; }
-    let N = $("cD").value === "custom" ? parseInt($("cN").value, 10) : parseInt($("cD").value, 10);
-    if (!(N >= 20)) { out.innerHTML = '<div class="empty">Informe quantos pontos na largura (mínimo 20).</div>'; return; }
+    if (!(W > 0 && H > 0)) { out.innerHTML = '<div class="empty">Preencha a largura e a altura do quadro e toque em Calcular.</div>'; return false; }
+    const N = $("cD").value === "custom" ? parseInt($("cN").value, 10) : parseInt($("cD").value, 10);
+    if (!(N >= 20)) { out.innerHTML = '<div class="empty">Informe quantos pontos na largura (mínimo 20).</div>'; return false; }
     const A = parseInt($("cA").value, 10), sec = parseFloat($("cS").value) || 2;
     const pitch = W / N, dot = pitch * 0.85;
-    const depth = (dot/2) / Math.tan(A/2 * Math.PI/180);
-    const cols = Math.floor(W / pitch), rows = Math.floor(H / (pitch*0.866)) + 1;
-    const total = cols * rows;
+    const depthOf = a => (dot/2) / Math.tan(a/2 * Math.PI/180);
+    const depth = depthOf(A);
+    const cols = Math.floor(W / pitch), rows = Math.floor(H / (pitch*0.866)) + 1, total = cols * rows;
     const hours = total * sec / 3600;
-    const view = pitch * 500 / 1000;
-    const short = Math.min(W, H);
-    const rec = dot < 3 ? "60° (ou 30° para muito detalhe)" : dot < 4.5 ? "60° ou 90°" : "90°";
     const t = hours < 1 ? Math.round(hours*60) + " min" : nf(hours,1).replace(",0","") + " h";
+    const view = pitch * 0.5;
     const viewTxt = unit === "cm" ? nf(view,1) + " m" : nf(view*3.281,0) + " ft";
+    const r = recFor(dot);
+    let recAngle = r.a || (A === 30 ? 60 : A);
+    if (depthOf(recAngle) > 6) recAngle = 90;
+    const recLabel = r.a ? r.a + "°" : (A === 30 ? "60° ou 90°" : A + "° (60° ou 90° servem)");
+    const mismatch = recAngle !== A;
     const warn = [];
-    if (A === 90 && dot < 3) warn.push("Pontos pequenos para um bit de 90°: qualquer erro de altura aparece. Considere um bit de 60°.");
-    if (depth > 6) warn.push("Furo muito fundo (" + len(depth) + ") para esse bit. Use um bit mais aberto ou menos pontos.");
+    if (depth > 6) warn.push("Furo muito fundo (" + len(depth) + ") para o bit de " + A + "°. Use um bit mais aberto ou menos pontos.");
     if (dot < 1.2) warn.push("Ponto máximo muito pequeno (" + len(dot) + "). Diminua o número de pontos ou aumente o quadro.");
     if (total > 20000) warn.push("Mais de 20 mil pontos: o corte deve levar o dia todo. Confira o tempo e planeje.");
-    if (short < 400) warn.push("Quadro com menos de 40 cm no lado menor: quem já fez recomenda começar maior. Se for pequeno mesmo, prefira bit de 60°.");
-    if (!warn.length) warn.push("Valores dentro da faixa recomendada. Agora corte a peça de teste.");
+    if (Math.min(W, H) < 400) warn.push("Quadro com menos de 40 cm no lado menor: quem já fez recomenda começar maior. Se for pequeno mesmo, capriche no zero e na planicidade.");
+    const today = new Date().toLocaleDateString("pt-BR");
     out.innerHTML =
-      '<div class="res">' +
-      '<div class="hl"><small>Espaçamento</small><b>' + len(pitch) + '</b><span>' + both(pitch) + '</span></div>' +
-      '<div class="hl"><small>Ponto máximo (Ø)</small><b>' + len(dot) + '</b><span>' + both(dot) + '</span></div>' +
-      '<div class="hl"><small>Profundidade máx. (bit ' + A + '°)</small><b>' + len(depth) + '</b><span>' + both(depth) + '</span></div>' +
-      '<div><small>Raio do maior furo</small><b>' + len(dot/2) + '</b><span>No Halftoner, confira se o campo pede raio ou profundidade</span></div>' +
-      '<div><small>Total de pontos</small><b>' + total.toLocaleString("pt-BR") + '</b><span>' + cols + ' × ' + rows + ' (fileiras alternadas)</span></div>' +
-      '<div><small>Tempo estimado</small><b>' + t + '</b><span>com ' + nf(sec,1).replace(",0","") + ' s por ponto</span></div>' +
-      '<div><small>Distância ideal para ver</small><b>' + viewTxt + '</b><span>regra prática: 500 × espaçamento</span></div>' +
-      '<div><small>Bit recomendado</small><b style="font-size:16px">' + rec + '</b><span>pelo tamanho do ponto</span></div>' +
-      '<div><small>Método C (Aspire)</small><b style="font-size:16px">Maior círculo ≈ ' + len(dot) + '</b><span>ao escalar o SVG</span></div>' +
-      '</div><ul class="warn">' + warn.map(w => '<li' + (warn.length === 1 && w.startsWith("Valores") ? ' class="ok"' : '') + '>' + w + '</li>').join("") + '</ul>' +
-      '<p class="note">Valores de partida para o primeiro teste. Confirme sempre com a peça de teste na sua máquina.</p>';
+      '<div class="printhead"><img src="/assets/logo.png" alt="Liberty Designers"><span style="font-family:Montserrat,sans-serif;font-weight:800">Ficha de configuração · Halftone</span></div>' +
+      '<div class="rec"><small>Bit recomendado para o seu quadro</small><b>' + recLabel + '</b><p>' + r.why + '</p>' +
+      (mismatch ? '<p><b style="display:inline;font-size:14px">Você escolheu ' + A + '°.</b> Os números abaixo são para o ' + A + '°.</p><button type="button" id="cUse">Usar ' + recAngle + '° e recalcular</button>' : '') + '</div>' +
+      '<div class="sw"><h4>Quadro de ' + size(W) + ' × ' + size(H) + ' · ' + N + ' pontos na largura · bit ' + A + '°</h4><dl>' +
+      '<dt>Espaçamento entre pontos</dt><dd>' + len(pitch) + '</dd>' +
+      '<dt>Ponto máximo (diâmetro)</dt><dd>' + len(dot) + '</dd>' +
+      '<dt>Profundidade máxima</dt><dd>' + len(depth) + '</dd>' +
+      '<div class="grp">No Aspire · Método A (Halftoner)</div>' +
+      '<dt>Maximum Hole Radius</dt><dd>' + len(dot/2) + (A === 90 ? '' : ' *') + '</dd>' +
+      '<dt>Screen Angle</dt><dd>45°</dd>' +
+      '<dt>Retract Z</dt><dd>' + (unit === "cm" ? "1,5 mm" : "0.06 in") + '</dd>' +
+      '<div class="grp">No Aspire · Método B (Photo V-Carve)</div>' +
+      '<dt>Max Carving Depth</dt><dd>' + len(depth) + '</dd>' +
+      '<dt>Line Spacing</dt><dd>110–120%</dd>' +
+      '<div class="grp">Método C (gerador + V-Carve)</div>' +
+      '<dt>Maior círculo ao escalar o SVG</dt><dd>' + len(dot) + '</dd>' +
+      '<div class="grp">Planejamento</div>' +
+      '<dt>Total de pontos</dt><dd>' + total.toLocaleString("pt-BR") + '</dd>' +
+      '<dt>Tempo estimado (' + nf(sec,1).replace(",0","") + ' s/ponto)</dt><dd>' + t + '</dd>' +
+      '<dt>Distância ideal para ver</dt><dd>' + viewTxt + '</dd>' +
+      '</dl></div>' +
+      (A !== 90 ? '<p class="note">* Com bit de ' + A + '°, confira se o campo do Halftoner pede raio ou profundidade. Profundidade para este bit: ' + len(depth) + '.</p>' : '') +
+      (warn.length ? '<ul class="warn">' + warn.map(w => '<li>' + w + '</li>').join("") + '</ul>' : '<ul class="warn"><li class="ok">Valores dentro da faixa recomendada. Agora corte a peça de teste.</li></ul>') +
+      '<p class="note"><b>Valores de partida para o primeiro teste.</b> Confirme sempre com a peça de teste na sua máquina. Medidas também em ' + (unit === "cm" ? "polegadas" : "milímetros") + ': espaçamento ' + alt(pitch) + ', ponto ' + alt(dot) + ', profundidade ' + alt(depth) + '. Gerado em ' + today + ' · libertydesigners.com</p>' +
+      '<div class="pbtn"><button type="button" class="btn2" id="cPrint" style="color:var(--ink);border-color:var(--ink)">Imprimir ou salvar a ficha</button></div>';
+    const u = $("cUse"); if (u) u.onclick = () => { $("cA").value = String(recAngle); calc(); };
+    $("cPrint").onclick = () => { document.body.classList.add("printing"); window.print(); };
+    return true;
   }
+  addEventListener("afterprint", () => document.body.classList.remove("printing"));
+  $("cOut").innerHTML = '<div class="empty">Preencha a largura e a altura do quadro e toque em Calcular.</div>';
 })();
 </script>
 </body>
