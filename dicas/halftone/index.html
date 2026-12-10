@@ -134,6 +134,30 @@ td.r,th.r{text-align:right;white-space:nowrap}
 .xtra a::before{content:"";width:16px;height:16px;border-radius:50%;background:#D93A2B url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M6 4.5v7l5.5-3.5z' fill='%23fff'/%3E%3C/svg%3E") center/16px no-repeat;flex:none}
 @media(hover:hover){.xtra a:hover{border-color:var(--gold)}}
 .xtra small{width:100%;font-size:12px;color:var(--muted)}
+.calc{background:#fff;border:2px solid var(--gold);border-radius:20px;padding:22px;margin-top:26px}
+.calc h3{margin-top:4px}
+.calc .note{font-size:13px;color:var(--muted);margin-top:6px}
+.cgrid{display:grid;gap:14px;margin-top:16px}
+@media(min-width:700px){.cgrid{grid-template-columns:1fr 1fr}}
+.fld label,.fld .lb{display:block;font-family:Montserrat,sans-serif;font-weight:700;font-size:13px;margin-bottom:6px}
+.fld input,.fld select{width:100%;height:48px;border:1.5px solid #CFC8B6;border-radius:12px;padding:0 14px;font:inherit;font-size:16px;color:var(--ink);background:#fff}
+.fld input::placeholder{color:#8A9096}
+.fld input:focus,.fld select:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(217,173,79,.25)}
+.fld small{display:block;font-size:12.5px;color:var(--muted);margin-top:5px}
+.seg{display:flex;background:var(--sand);border-radius:12px;padding:4px;gap:4px}
+.seg button{flex:1;height:42px;border-radius:9px;font-weight:700;font-size:14px;color:#4A525B}
+.seg button[aria-pressed="true"]{background:var(--slate);color:#fff}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:18px}
+@media(min-width:700px){.res{grid-template-columns:repeat(3,1fr)}}
+.res div{background:var(--sand);border-radius:12px;padding:12px 14px}
+.res small{display:block;font-size:12px;color:var(--muted);font-weight:600}
+.res b{display:block;font-family:Montserrat,sans-serif;font-size:20px;margin-top:2px}
+.res span{display:block;font-size:12px;color:var(--muted)}
+.res .hl{background:var(--ink);color:#fff}.res .hl small,.res .hl span{color:#C9CFD5}.res .hl b{color:var(--gold)}
+.warn{list-style:none;margin-top:14px;display:grid;gap:8px}
+.warn li{background:#FFF6E0;border:1px solid #EFD9A2;border-radius:10px;padding:10px 12px;font-size:14px}
+.warn li.ok{background:#EEF6EE;border-color:#BFDDBF}
+.empty{margin-top:16px;padding:16px;border:1.5px dashed #CFC8B6;border-radius:12px;color:var(--muted);font-size:14px;text-align:center}
 footer{background:var(--slate);color:#DCE0E3;border-top:3px solid var(--gold);padding:30px 0 calc(30px + env(safe-area-inset-bottom));text-align:center;font-size:13px}
 footer img{height:36px;margin:0 auto 12px}
 footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 16px;margin:12px 0}
@@ -174,7 +198,7 @@ footer nav a{color:#fff;font-weight:600;text-decoration:none;font-family:Montser
         <a class="cta" href="#tecnica">Começar a ler ↓</a>
         <a class="btn2" href="manual-halftone-liberty.pdf" download>Baixar PDF (13 páginas)</a>
       </div>
-      <div class="meta"><span>Em português</span><span>Vectric Aspire</span><span>3 métodos</span><span>Checklist para imprimir</span></div>
+      <div class="meta"><span>Em português</span><span>Vectric Aspire</span><span>3 métodos</span><span>Checklist para imprimir</span><span>Calculadora grátis</span></div>
     </div>
   </div>
 </section>
@@ -192,6 +216,7 @@ footer nav a{color:#fff;font-weight:600;text-decoration:none;font-family:Montser
         <li><a href="#metodo-c"><span>06</span>Método C: gerador web</a></li>
         <li><a href="#parametros"><span>07</span>Parâmetros de partida</a></li>
         <li><a href="#tamanho"><span>08</span>Tamanho × resultado</a></li>
+        <li><a href="#calculadora"><span>⚙</span>Calculadora</a></li>
         <li><a href="#maquina"><span>09</span>Na máquina</a></li>
         <li><a href="#problemas"><span>10</span>Problemas e acabamento</a></li>
         <li><a href="#dicas"><span>11</span>Dicas de quem já fez</a></li>
@@ -390,6 +415,24 @@ footer nav a{color:#fff;font-weight:600;text-decoration:none;font-family:Montser
         <tr><td>60 × 90 cm</td><td>90°</td><td class="r">5 mm</td><td class="r">6 mm</td><td class="r">3 m</td></tr>
         <tr><td>1 m ou mais</td><td>90°</td><td class="r">6–8 mm</td><td class="r">7–9 mm</td><td class="r">3,5 m ou mais</td></tr>
       </tbody></table></div>
+      <div class="calc" id="calculadora">
+        <span class="kicker">Ferramenta grátis</span>
+        <h3 style="font-size:22px">Calculadora de halftone</h3>
+        <p class="note">Preencha os campos e veja os valores para começar. <b>São valores de partida para o primeiro teste</b>, baseados nas regras práticas deste manual: ajuste sempre depois de cortar a peça de teste na sua máquina.</p>
+        <div class="cgrid">
+          <div class="fld" style="grid-column:1/-1"><span class="lb" id="unitLb">Unidade de medida</span>
+            <div class="seg" role="group" aria-labelledby="unitLb"><button type="button" data-unit="cm" aria-pressed="true">Centímetros (cm)</button><button type="button" data-unit="in" aria-pressed="false">Polegadas (in)</button></div></div>
+          <div class="fld"><label for="cW">Largura do quadro</label><input id="cW" type="number" inputmode="decimal" min="1" step="any" placeholder="ex.: 60"><small id="cWh">Ex.: 60 cm de largura.</small></div>
+          <div class="fld"><label for="cH">Altura do quadro</label><input id="cH" type="number" inputmode="decimal" min="1" step="any" placeholder="ex.: 90"><small id="cHh">Ex.: 90 cm de altura.</small></div>
+          <div class="fld"><label for="cD">Nível de detalhe (pontos na largura)</label>
+            <select id="cD"><option value="70">Logo ou silhueta: 70 pontos</option><option value="120" selected>Retrato: 120 pontos</option><option value="160">Retrato detalhado: 160 pontos</option><option value="custom">Outro número…</option></select>
+            <input id="cN" type="number" inputmode="numeric" min="20" step="1" placeholder="ex.: 100" style="margin-top:8px;display:none" aria-label="Número de pontos na largura"><small>Ex.: para um rosto, escolha Retrato.</small></div>
+          <div class="fld"><label for="cA">Ângulo do V-bit</label>
+            <select id="cA"><option value="90">90°</option><option value="60">60°</option><option value="30">30°</option></select><small>Ex.: 90° é o mais comum.</small></div>
+          <div class="fld"><label for="cS">Segundos por ponto (opcional)</label><input id="cS" type="number" inputmode="decimal" min="0.2" step="any" placeholder="ex.: 2"><small>Ex.: 2 s. Ajuste depois de medir na sua máquina.</small></div>
+        </div>
+        <div id="cOut" aria-live="polite"><div class="empty">Preencha largura e altura para ver o resultado.</div></div>
+      </div>
       <div class="dark"><b class="t">Não esqueça da profundidade mínima</b><p>O menor ponto precisa atravessar a tinta para aparecer. Se a camada for grossa, os pontos das áreas escuras somem. Mais um motivo para usar demãos finas e cortar a peça de teste.</p></div>
     </section>
 
@@ -495,6 +538,66 @@ footer nav a{color:#fff;font-weight:600;text-decoration:none;font-family:Montser
   addEventListener("scroll", () => b.classList.toggle("on", scrollY > innerHeight * 1.5), {passive:true});
   b.onclick = () => scrollTo({top:0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"});
   document.querySelectorAll('a[download]').forEach(a => a.addEventListener("click", () => { try { gtag("event", "file_download", {file_name: "manual-halftone-liberty.pdf"}); } catch (_) {} }));
+})();
+
+/* calculadora de halftone */
+(() => {
+  const $ = id => document.getElementById(id);
+  let unit = "cm";
+  const ex = {cm:{w:"60",h:"90",tw:"Ex.: 60 cm de largura.",th:"Ex.: 90 cm de altura."},in:{w:"24",h:"36",tw:"Ex.: 24 in de largura.",th:"Ex.: 36 in de altura."}};
+  const nf = (v,d=1) => v.toLocaleString("pt-BR",{minimumFractionDigits:d,maximumFractionDigits:d});
+  const len = mm => unit === "cm" ? nf(mm,1) + " mm" : nf(mm/25.4,3) + " in";
+  const both = mm => unit === "cm" ? nf(mm/25.4,3) + " in" : nf(mm,1) + " mm";
+  document.querySelectorAll(".seg button").forEach(b => b.addEventListener("click", () => {
+    const prev = unit; unit = b.dataset.unit; if (prev === unit) return;
+    document.querySelectorAll(".seg button").forEach(x => x.setAttribute("aria-pressed", x === b));
+    const f = unit === "in" ? 1/2.54 : 2.54;
+    ["cW","cH"].forEach(id => { const el = $(id); if (el.value) el.value = +(parseFloat(el.value)*f).toFixed(unit==="in"?1:0); });
+    $("cW").placeholder = "ex.: " + ex[unit].w; $("cH").placeholder = "ex.: " + ex[unit].h;
+    $("cWh").textContent = ex[unit].tw; $("cHh").textContent = ex[unit].th;
+    calc();
+  }));
+  $("cD").addEventListener("change", () => { $("cN").style.display = $("cD").value === "custom" ? "block" : "none"; calc(); });
+  ["cW","cH","cN","cA","cS"].forEach(id => $(id).addEventListener("input", calc));
+  function calc(){
+    const k = unit === "cm" ? 10 : 25.4;
+    const W = parseFloat($("cW").value) * k, H = parseFloat($("cH").value) * k;
+    const out = $("cOut");
+    if (!(W > 0 && H > 0)) { out.innerHTML = '<div class="empty">Preencha largura e altura para ver o resultado.</div>'; return; }
+    let N = $("cD").value === "custom" ? parseInt($("cN").value, 10) : parseInt($("cD").value, 10);
+    if (!(N >= 20)) { out.innerHTML = '<div class="empty">Informe quantos pontos na largura (mínimo 20).</div>'; return; }
+    const A = parseInt($("cA").value, 10), sec = parseFloat($("cS").value) || 2;
+    const pitch = W / N, dot = pitch * 0.85;
+    const depth = (dot/2) / Math.tan(A/2 * Math.PI/180);
+    const cols = Math.floor(W / pitch), rows = Math.floor(H / (pitch*0.866)) + 1;
+    const total = cols * rows;
+    const hours = total * sec / 3600;
+    const view = pitch * 500 / 1000;
+    const short = Math.min(W, H);
+    const rec = dot < 3 ? "60° (ou 30° para muito detalhe)" : dot < 4.5 ? "60° ou 90°" : "90°";
+    const t = hours < 1 ? Math.round(hours*60) + " min" : nf(hours,1).replace(",0","") + " h";
+    const viewTxt = unit === "cm" ? nf(view,1) + " m" : nf(view*3.281,0) + " ft";
+    const warn = [];
+    if (A === 90 && dot < 3) warn.push("Pontos pequenos para um bit de 90°: qualquer erro de altura aparece. Considere um bit de 60°.");
+    if (depth > 6) warn.push("Furo muito fundo (" + len(depth) + ") para esse bit. Use um bit mais aberto ou menos pontos.");
+    if (dot < 1.2) warn.push("Ponto máximo muito pequeno (" + len(dot) + "). Diminua o número de pontos ou aumente o quadro.");
+    if (total > 20000) warn.push("Mais de 20 mil pontos: o corte deve levar o dia todo. Confira o tempo e planeje.");
+    if (short < 400) warn.push("Quadro com menos de 40 cm no lado menor: quem já fez recomenda começar maior. Se for pequeno mesmo, prefira bit de 60°.");
+    if (!warn.length) warn.push("Valores dentro da faixa recomendada. Agora corte a peça de teste.");
+    out.innerHTML =
+      '<div class="res">' +
+      '<div class="hl"><small>Espaçamento</small><b>' + len(pitch) + '</b><span>' + both(pitch) + '</span></div>' +
+      '<div class="hl"><small>Ponto máximo (Ø)</small><b>' + len(dot) + '</b><span>' + both(dot) + '</span></div>' +
+      '<div class="hl"><small>Profundidade máx. (bit ' + A + '°)</small><b>' + len(depth) + '</b><span>' + both(depth) + '</span></div>' +
+      '<div><small>Raio do maior furo</small><b>' + len(dot/2) + '</b><span>No Halftoner, confira se o campo pede raio ou profundidade</span></div>' +
+      '<div><small>Total de pontos</small><b>' + total.toLocaleString("pt-BR") + '</b><span>' + cols + ' × ' + rows + ' (fileiras alternadas)</span></div>' +
+      '<div><small>Tempo estimado</small><b>' + t + '</b><span>com ' + nf(sec,1).replace(",0","") + ' s por ponto</span></div>' +
+      '<div><small>Distância ideal para ver</small><b>' + viewTxt + '</b><span>regra prática: 500 × espaçamento</span></div>' +
+      '<div><small>Bit recomendado</small><b style="font-size:16px">' + rec + '</b><span>pelo tamanho do ponto</span></div>' +
+      '<div><small>Método C (Aspire)</small><b style="font-size:16px">Maior círculo ≈ ' + len(dot) + '</b><span>ao escalar o SVG</span></div>' +
+      '</div><ul class="warn">' + warn.map(w => '<li' + (warn.length === 1 && w.startsWith("Valores") ? ' class="ok"' : '') + '>' + w + '</li>').join("") + '</ul>' +
+      '<p class="note">Valores de partida para o primeiro teste. Confirme sempre com a peça de teste na sua máquina.</p>';
+  }
 })();
 </script>
 </body>
