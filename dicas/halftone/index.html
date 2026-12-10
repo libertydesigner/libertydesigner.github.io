@@ -129,6 +129,11 @@ td.r,th.r{text-align:right;white-space:nowrap}
 .sizes b{font-family:Montserrat,sans-serif;font-size:16px;display:block}
 .sizes small{display:block;color:var(--muted)}
 
+.xtra{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.xtra a{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600;text-decoration:none;color:var(--ink);min-height:36px}
+.xtra a::before{content:"";width:16px;height:16px;border-radius:50%;background:#D93A2B url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M6 4.5v7l5.5-3.5z' fill='%23fff'/%3E%3C/svg%3E") center/16px no-repeat;flex:none}
+@media(hover:hover){.xtra a:hover{border-color:var(--gold)}}
+.xtra small{width:100%;font-size:12px;color:var(--muted)}
 footer{background:var(--slate);color:#DCE0E3;border-top:3px solid var(--gold);padding:30px 0 calc(30px + env(safe-area-inset-bottom));text-align:center;font-size:13px}
 footer img{height:36px;margin:0 auto 12px}
 footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 16px;margin:12px 0}
@@ -167,7 +172,7 @@ footer nav a{color:#fff;font-weight:600;text-decoration:none;font-family:Montser
       <p>Como transformar uma foto em um quadro de pontos: preparo do MDF, tratamento da imagem, toolpaths no Vectric Aspire, parâmetros de corte e dicas de quem já fez.</p>
       <div class="btns">
         <a class="cta" href="#tecnica">Começar a ler ↓</a>
-        <a class="btn2" href="manual-halftone-liberty.pdf" download>Baixar PDF (12 páginas)</a>
+        <a class="btn2" href="manual-halftone-liberty.pdf" download>Baixar PDF (13 páginas)</a>
       </div>
       <div class="meta"><span>Em português</span><span>Vectric Aspire</span><span>3 métodos</span><span>Checklist para imprimir</span></div>
     </div>
@@ -186,10 +191,11 @@ footer nav a{color:#fff;font-weight:600;text-decoration:none;font-family:Montser
         <li><a href="#metodo-b"><span>05</span>Método B: Photo V-Carve</a></li>
         <li><a href="#metodo-c"><span>06</span>Método C: gerador web</a></li>
         <li><a href="#parametros"><span>07</span>Parâmetros de partida</a></li>
-        <li><a href="#maquina"><span>08</span>Na máquina</a></li>
-        <li><a href="#problemas"><span>09</span>Problemas e acabamento</a></li>
-        <li><a href="#dicas"><span>10</span>Dicas de quem já fez</a></li>
-        <li><a href="#checklist"><span>11</span>Checklist</a></li>
+        <li><a href="#tamanho"><span>08</span>Tamanho × resultado</a></li>
+        <li><a href="#maquina"><span>09</span>Na máquina</a></li>
+        <li><a href="#problemas"><span>10</span>Problemas e acabamento</a></li>
+        <li><a href="#dicas"><span>11</span>Dicas de quem já fez</a></li>
+        <li><a href="#checklist"><span>12</span>Checklist</a></li>
       </ol>
     </details>
   </aside>
@@ -279,7 +285,7 @@ footer nav a{color:#fff;font-weight:600;text-decoration:none;font-family:Montser
         <li><span class="n">2</span><span><b>Job Setup</b><span class="d">Tamanho e espessura da placa. Z zero na superfície do material.</span></span></li>
         <li><span class="n">3</span><span><b>Importe a imagem</b><span class="d">Use a versão já tratada e invertida e ajuste ao tamanho do quadro.</span></span></li>
         <li><span class="n">4</span><span><b>Crie o componente 3D</b><span class="d">Aba Modeling › Create component from selected bitmap › OK. Sem componente, o gadget não roda.</span></span></li>
-        <li><span class="n">5</span><span><b>Abra o Halftoner</b><span class="d">Menu Gadgets › Halftoner. Preencha os campos abaixo.</span></span></li>
+        <li><span class="n">5</span><span><b>Abra o Halftoner</b><span class="d">Menu Gadgets › Halftoner. Preencha os campos abaixo.</span><span class="xtra"><small>Conteúdo extra: veja o gadget em uso</small><a href="https://www.youtube.com/watch?v=sQbo2U_hlRU" target="_blank" rel="noopener">Halftone no Aspire (português)</a><a href="https://www.youtube.com/watch?v=Tyg6re9IRzE" target="_blank" rel="noopener">Curso Aspire: halftone (espanhol)</a><a href="https://www.youtube.com/watch?v=8QqPGv0ebR4" target="_blank" rel="noopener">Projeto com Halftoner (inglês)</a></span></span></li>
         <li><span class="n">6</span><span><b>Gere o toolpath</b><span class="d">Clique OK. Rode a simulação 3D e confira se claro e escuro estão no lugar certo.</span></span></li>
         <li><span class="n">7</span><span><b>Salve o G-code</b><span class="d">Save Toolpath com o pós-processador da sua máquina.</span></span></li>
       </ol>
@@ -295,6 +301,7 @@ footer nav a{color:#fff;font-weight:600;text-decoration:none;font-family:Montser
       <span class="kicker">05 · Método B</span>
       <h2>Linhas com o Photo V-Carve</h2>
       <p>Toolpath nativo do Aspire (e do VCarve Pro). O V-bit corre em linhas e sobe e desce conforme o tom da foto. <b>Caminho:</b> selecione a imagem no 2D View › aba Toolpaths › <b>Photo V-Carve</b>.</p>
+      <div class="xtra"><small>Conteúdo extra: tutoriais oficiais</small><a href="https://www.vectric.com/support/tutorials/aspire" target="_blank" rel="noopener">Vídeos de treinamento do Aspire (Vectric)</a><a href="https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/PhotoVCarveStrategy/index.html" target="_blank" rel="noopener">Photo V-Carve no manual oficial, com vídeo</a></div>
       <div class="grid2">
         <div class="card sand"><b class="t">Raster</b><svg role="img" aria-label="Padrão Raster: linhas paralelas de largura variável" viewBox="0 0 200 90"><rect width="200" height="90" rx="6" fill="#1E2328"/><path d="M0 14 H200" stroke="#D8BE8C" stroke-width="1.5"/><path d="M0 30 C60 30 80 27 100 27 C120 27 140 30 200 30" stroke="#D8BE8C" stroke-width="4" fill="none"/><path d="M0 48 C50 48 80 44 100 44 C120 44 150 48 200 48" stroke="#D8BE8C" stroke-width="7" fill="none"/><path d="M0 66 H200" stroke="#D8BE8C" stroke-width="6"/><path d="M0 80 H200" stroke="#D8BE8C" stroke-width="3"/></svg><p>Uma direção de linhas. Mais rápido.</p></div>
         <div class="card sand"><b class="t">Hatch</b><svg role="img" aria-label="Padrão Hatch: linhas cruzadas a 90 graus" viewBox="0 0 200 90"><rect width="200" height="90" rx="6" fill="#1E2328"/><path d="M0 15 H200 M0 35 H200 M0 55 H200 M0 75 H200" stroke="#D8BE8C" stroke-width="3"/><path d="M20 0 V90 M50 0 V90 M80 0 V90 M110 0 V90 M140 0 V90 M170 0 V90" stroke="#D8BE8C" stroke-width="3"/></svg><p>Linhas cruzadas a 90°. Mais detalhe, cerca do dobro do tempo.</p></div>
@@ -329,7 +336,7 @@ footer nav a{color:#fff;font-weight:600;text-decoration:none;font-family:Montser
         <li><span class="n">7</span><span><b>Job Setup</b><span class="d">Tamanho da placa e Z zero na superfície.</span></span></li>
         <li><span class="n">8</span><span><b>Import Vectors</b><span class="d">Escolha o SVG. Apague o retângulo de fundo, se vier junto.</span></span></li>
         <li><span class="n">9</span><span><b>Ajuste o tamanho</b><span class="d">Selecione tudo e ajuste a largura ao quadro, com a proporção travada. O maior círculo deve ficar perto do ponto máximo da tabela de parâmetros.</span></span></li>
-        <li><span class="n">10</span><span><b>Toolpaths › V-Carve / Engraving</b><span class="d">V-bit 90°, Start Depth 0, sem Flat Depth.</span></span></li>
+        <li><span class="n">10</span><span><b>Toolpaths › V-Carve / Engraving</b><span class="d">V-bit 90°, Start Depth 0, sem Flat Depth.</span><span class="xtra"><small>Conteúdo extra: halftone com V-Carve</small><a href="https://www.youtube.com/watch?v=novBwz2wH8E" target="_blank" rel="noopener">Halftone no VCarve Pro e Aspire (inglês)</a></span></span></li>
         <li><span class="n">11</span><span><b>Calcule, simule e salve</b><span class="d">Milhares de círculos podem levar alguns minutos para calcular.</span></span></li>
       </ol>
       <div class="dark"><b class="t">Outras opções grátis</b><p><b>DrawingBotV3 Free</b> (Windows, Mac, Linux) exporta SVG e tem mais estilos, mas é mais complexo. <b>HalfToner</b>, de Jason Dorie (Windows), gera o G-code direto, sem passar pelo Aspire.</p></div>
@@ -350,20 +357,48 @@ footer nav a{color:#fff;font-weight:600;text-decoration:none;font-family:Montser
       </tbody></table></div>
       <h3>Tamanho do quadro × ponto máximo</h3>
       <div class="sizes">
-        <div><b>30 × 40 cm</b><small>12 × 16 in</small>Ponto máx. <b style="display:inline;font-size:inherit">3 mm</b><br>Espaçamento 3,5–4 mm</div>
-        <div><b>40 × 60 cm</b><small>16 × 24 in</small>Ponto máx. <b style="display:inline;font-size:inherit">4 mm</b><br>Espaçamento 4,5–5 mm</div>
+        <div><b>30 × 40 cm</b><small>12 × 16 in</small>Ponto máx. <b style="display:inline;font-size:inherit">2–3 mm</b><br>Espaçamento 2,5–3,5 mm</div>
+        <div><b>40 × 60 cm</b><small>16 × 24 in</small>Ponto máx. <b style="display:inline;font-size:inherit">3–4 mm</b><br>Espaçamento 4–5 mm</div>
         <div><b>60 × 90 cm</b><small>24 × 36 in</small>Ponto máx. <b style="display:inline;font-size:inherit">5 mm</b><br>Espaçamento 6 mm</div>
         <div><b>90 × 120 cm</b><small>36 × 48 in</small>Ponto máx. <b style="display:inline;font-size:inherit">6–8 mm</b><br>Espaçamento 7–9 mm</div>
       </div>
       <div class="dark"><b class="t">Ajustando para a sua máquina</b><p>No halftone quase todo o tempo é mergulho, então o que manda é a <b>velocidade do Z</b>. Máquina menos rígida: mantenha a rotação e reduza o mergulho.</p></div>
     </section>
 
+    <section class="sec" id="tamanho">
+      <span class="kicker">08 · Tamanho × resultado</span>
+      <h2>Quadro pequeno ou grande? E qual bit?</h2>
+      <p>O que decide se o halftone fica bom não é o tamanho da placa. São duas coisas: <b>quantos pontos cabem na imagem</b> e <b>de que distância ela vai ser vista</b>. Um quadro de 30 × 30 cm e um de 1 × 1 m com o mesmo número de pontos mostram o mesmo detalhe. A diferença é que o pequeno é visto de perto, com pontos pequenos, e o grande de longe, com pontos grandes.</p>
+      <div class="grid2">
+        <div class="card sand"><b class="t">1. Conte os pontos na largura</b><p>Regra prática nossa: cerca de <b>60 a 80 pontos</b> na largura já mostram um logo ou uma silhueta. Um retrato bom pede <b>100 a 150</b>. Mais que isso aumenta muito o tempo de máquina, que cresce com o quadrado.</p></div>
+        <div class="card sand"><b class="t">2. Pense na distância de quem olha</b><p>Pontos pequenos e próximos são para ver de perto; pontos grandes são para ver de longe. Regra prática nossa: a distância ideal fica em torno de <b>500 vezes o espaçamento</b>. Com pontos a cada 6 mm, uns 3 m; a cada 2,5 mm, uns 1,2 m.</p></div>
+      </div>
+      <h3>Dá para fazer quadro pequeno?</h3>
+      <p>Dá, mas ele exige mais. Pontos pequenos deixam qualquer erro mais visível: 0,1 mm a mais ou a menos de altura pesa muito mais num ponto de 2 mm do que num de 5 mm. Por isso quem faz costuma recomendar começar com pelo menos uns 40 cm no lado maior. Para quadro pequeno, o segredo é trocar o bit.</p>
+      <h3>Bit mais fechado para pontos pequenos</h3>
+      <p>Com o mesmo diâmetro de ponto, um bit mais fechado desce mais fundo. Isso dá mais "espaço" de profundidade para os tons e deixa o resultado menos sensível a placa torta e a erro de zero. A conta é: profundidade = (diâmetro ÷ 2) ÷ tan(ângulo ÷ 2).</p>
+      <div class="tbl"><table><thead><tr><th>Bit</th><th class="r">Ponto de 2 mm</th><th class="r">Ponto de 5 mm</th><th class="r">Erro de 0,1 mm no Z muda o ponto em</th></tr></thead><tbody>
+        <tr><td>90°</td><td class="r">1,0 mm fundo</td><td class="r">2,5 mm fundo</td><td class="r">0,20 mm</td></tr>
+        <tr><td>60°</td><td class="r">1,7 mm fundo</td><td class="r">4,3 mm fundo</td><td class="r">0,12 mm</td></tr>
+        <tr><td>30°</td><td class="r">3,7 mm fundo</td><td class="r">9,3 mm fundo</td><td class="r">0,05 mm</td></tr>
+      </tbody></table></div>
+      <p class="small">O lado ruim do bit fechado: furo mais fundo leva mais tempo de mergulho, a ponta de 30° é frágil, e furo fundo e estreito pode ficar com sombra, parecendo mais escuro. Para pontos grandes, o 30° fica fundo demais.</p>
+      <h3>Nossa recomendação por tamanho</h3>
+      <div class="tbl"><table><thead><tr><th>Quadro</th><th>Bit</th><th class="r">Ponto máx.</th><th class="r">Espaçamento</th><th class="r">Visto de</th></tr></thead><tbody>
+        <tr><td>até 30 × 40 cm</td><td>60° (30° para muito detalhe)</td><td class="r">2–3 mm</td><td class="r">2,5–3,5 mm</td><td class="r">1–1,5 m</td></tr>
+        <tr><td>40 × 60 cm</td><td>60° ou 90°</td><td class="r">3–4 mm</td><td class="r">4–5 mm</td><td class="r">2–2,5 m</td></tr>
+        <tr><td>60 × 90 cm</td><td>90°</td><td class="r">5 mm</td><td class="r">6 mm</td><td class="r">3 m</td></tr>
+        <tr><td>1 m ou mais</td><td>90°</td><td class="r">6–8 mm</td><td class="r">7–9 mm</td><td class="r">3,5 m ou mais</td></tr>
+      </tbody></table></div>
+      <div class="dark"><b class="t">Não esqueça da profundidade mínima</b><p>O menor ponto precisa atravessar a tinta para aparecer. Se a camada for grossa, os pontos das áreas escuras somem. Mais um motivo para usar demãos finas e cortar a peça de teste.</p></div>
+    </section>
+
     <section class="sec" id="maquina">
-      <span class="kicker">08 · Na máquina</span>
+      <span class="kicker">09 · Na máquina</span>
       <h2>Do teste ao quadro pronto</h2>
       <div class="card sand"><b class="t">Primeiro, a peça de teste</b>
         <svg role="img" aria-label="Tira de teste com dez pontos, do menor ao maior" viewBox="0 0 500 70"><rect width="500" height="70" rx="6" fill="#1E2328"/><circle cx="25" cy="35" r="1" fill="#D8BE8C"/><circle cx="75" cy="35" r="3" fill="#D8BE8C"/><circle cx="125" cy="35" r="5" fill="#D8BE8C"/><circle cx="175" cy="35" r="7.5" fill="#D8BE8C"/><circle cx="225" cy="35" r="10" fill="#D8BE8C"/><circle cx="275" cy="35" r="12" fill="#D8BE8C"/><circle cx="325" cy="35" r="14.5" fill="#D8BE8C"/><circle cx="375" cy="35" r="17" fill="#D8BE8C"/><circle cx="425" cy="35" r="19.5" fill="#D8BE8C"/><circle cx="475" cy="35" r="22" fill="#D8BE8C"/></svg>
-        <p>Gere um degradê de preto a branco (10 faixas) com os mesmos parâmetros e corte numa sobra de MDF pintado. Confira se o tom mais escuro ainda aparece, se o mais claro não fura demais e se a borda sai limpa. Só depois corte o quadro.</p></div>
+        <p>Gere um degradê de preto a branco (10 faixas) com os mesmos parâmetros e corte numa sobra de MDF pintado. Confira se o tom mais escuro ainda aparece, se o mais claro não fura demais e se a borda sai limpa. Só depois corte o quadro.</p><div class="xtra"><small>Conteúdo extra: uma CNC cortando um halftone</small><a href="https://www.youtube.com/watch?v=SyiU0Y5T5aM" target="_blank" rel="noopener">Halftone do gadget sendo cortado (bit 60°)</a></div></div>
       <ol class="steps">
         <li><span class="n">1</span><span><b>Zero X/Y</b><span class="d">No mesmo canto ou centro definido no Job Setup.</span></span></li>
         <li><span class="n">2</span><span><b>Zero Z na tinta</b><span class="d">Em cima da superfície pintada, com touch plate ou papel. É o ajuste mais crítico.</span></span></li>
@@ -376,7 +411,7 @@ footer nav a{color:#fff;font-weight:600;text-decoration:none;font-family:Montser
     </section>
 
     <section class="sec" id="problemas">
-      <span class="kicker">09 · Problemas e acabamento</span>
+      <span class="kicker">10 · Problemas e acabamento</span>
       <h2>Deu errado? Veja a causa</h2>
       <div class="tbl"><table><thead><tr><th>Sintoma</th><th>Causa provável</th><th>O que fazer</th></tr></thead><tbody>
         <tr><td>Imagem saiu em negativo</td><td>Imagem não foi invertida.</td><td>Inverta e gere o toolpath de novo.</td></tr>
@@ -397,7 +432,7 @@ footer nav a{color:#fff;font-weight:600;text-decoration:none;font-family:Montser
     </section>
 
     <section class="sec" id="dicas">
-      <span class="kicker">10 · Comunidade</span>
+      <span class="kicker">11 · Comunidade</span>
       <h2>Dicas de quem já fez</h2>
       <p>O que mais se repete nos fóruns da Vectric, Inventables/Easel e V1 Engineering. Resumido com nossas palavras.</p>
       <div class="tips">
@@ -415,7 +450,7 @@ footer nav a{color:#fff;font-weight:600;text-decoration:none;font-family:Montser
     </section>
 
     <section class="sec" id="checklist">
-      <span class="kicker">11 · Checklist</span>
+      <span class="kicker">12 · Checklist</span>
       <h2>Antes de apertar o Start</h2>
       <div class="grid2">
         <div class="card"><b class="t">Arquivo</b><ul class="checks">
@@ -426,7 +461,7 @@ footer nav a{color:#fff;font-weight:600;text-decoration:none;font-family:Montser
       <div class="pdfband">
         <span class="kicker">Versão para imprimir</span>
         <h2>Leve o manual para a oficina</h2>
-        <p style="margin:0 auto">PDF com 12 páginas, checklist incluído.</p>
+        <p style="margin:0 auto">PDF com 13 páginas, checklist incluído.</p>
         <a class="cta" href="manual-halftone-liberty.pdf" download>Baixar PDF</a>
       </div>
       <p class="small" style="margin-top:18px">Baseado na documentação oficial da Vectric (Aspire Help e gadgets.vectric.com) e em relatos da comunidade. Os valores de corte são pontos de partida: teste sempre na sua máquina. Vectric e Aspire são marcas da Vectric Ltd.</p>
