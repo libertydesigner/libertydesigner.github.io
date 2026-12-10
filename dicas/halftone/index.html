@@ -158,6 +158,18 @@ td.r,th.r{text-align:right;white-space:nowrap}
 .warn li{background:#FFF6E0;border:1px solid #EFD9A2;border-radius:10px;padding:10px 12px;font-size:14px}
 .warn li.ok{background:#EEF6EE;border-color:#BFDDBF}
 .empty{margin-top:16px;padding:16px;border:1.5px dashed #CFC8B6;border-radius:12px;color:var(--muted);font-size:14px;text-align:center}
+@media(max-width:699px){
+  .tbl{overflow:visible;border:0;background:none}
+  .tbl table{min-width:0!important}
+  .tbl thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .tbl tr{display:block;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:10px}
+  .tbl td{display:flex;justify-content:space-between;gap:14px;border:0;padding:5px 0;text-align:right!important;white-space:normal!important}
+  .tbl td::before{content:attr(data-label);font-family:Montserrat,sans-serif;font-weight:700;font-size:12px;color:var(--muted);text-align:left;flex:none;max-width:45%}
+  .tbl td:first-child{display:block;text-align:left!important;font-family:Montserrat,sans-serif;font-size:16px;font-weight:800;padding:0 0 6px;border-bottom:1px solid var(--line);margin-bottom:4px}
+  .tbl td:first-child::before{display:none}
+  .tbl td.long{display:block;text-align:left!important}
+  .tbl td.long::before{display:block;max-width:none;margin-bottom:2px}
+}
 footer{background:var(--slate);color:#DCE0E3;border-top:3px solid var(--gold);padding:30px 0 calc(30px + env(safe-area-inset-bottom));text-align:center;font-size:13px}
 footer img{height:36px;margin:0 auto 12px}
 footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 16px;margin:12px 0}
@@ -195,10 +207,10 @@ footer nav a{color:#fff;font-weight:600;text-decoration:none;font-family:Montser
       <h1>Halftone na CNC com <em>V-bit 90°</em></h1>
       <p>Como transformar uma foto em um quadro de pontos: preparo do MDF, tratamento da imagem, toolpaths no Vectric Aspire, parâmetros de corte e dicas de quem já fez.</p>
       <div class="btns">
-        <a class="cta" href="#tecnica">Começar a ler ↓</a>
-        <a class="btn2" href="manual-halftone-liberty.pdf" download>Baixar PDF (13 páginas)</a>
+        <a class="cta" href="#calculadora">Calculadora grátis →</a>
+        <a class="btn2" href="#tecnica">Começar a ler ↓</a>
       </div>
-      <div class="meta"><span>Em português</span><span>Vectric Aspire</span><span>3 métodos</span><span>Checklist para imprimir</span><span>Calculadora grátis</span></div>
+      <div class="meta"><span>Em português</span><span>Vectric Aspire</span><span>3 métodos</span><span>Calculadora de pontos e tempo</span></div>
     </div>
   </div>
 </section>
@@ -298,7 +310,10 @@ footer nav a{color:#fff;font-weight:600;text-decoration:none;font-family:Montser
         <li><span class="n">4</span><span><b>Negativo</b><span class="d">Inverta: o que é claro na foto precisa virar furo fundo na placa preta.</span></span></li>
       </ol>
       <p>No Aspire, importe a imagem no 2D View e use a ferramenta <b>Edit Picture</b> para ajustar brilho e contraste e, se quiser, uma borda esfumada. Para inverter, o mais simples é fazer antes, num editor como Canva, GIMP ou Photoshop.</p>
-      <div class="card sand" style="margin-top:18px"><b class="t">Quantos pontos o quadro terá?</b><p>Divida largura e altura pelo espaçamento. Um quadro de <b>60 × 90 cm</b> com pontos a cada <b>6 mm</b> tem cerca de <b>15.000 pontos</b>. Para um rosto ficar reconhecível, ele precisa ocupar algumas dezenas de pontos de largura.</p><p>A conta: <b>largura ÷ espaçamento</b> = pontos por linha; <b>altura ÷ (espaçamento × 0,87)</b> = número de linhas, porque as fileiras alternadas ficam mais juntas; pontos por linha × linhas = total.</p><div class="xtra"><a href="#calculadora" style="padding-left:14px">Fazer a conta na calculadora →</a></div></div>
+      <div class="card sand" style="margin-top:18px"><b class="t">Quantos pontos o quadro terá?</b><p>Divida a largura e a altura pelo espaçamento entre os pontos. Exemplo: quadro de <b>60 × 90 cm</b> com pontos a cada <b>6 mm</b>:</p>
+        <ul class="checks" style="margin-top:10px"><li><span>Pontos por linha: 600 mm ÷ 6 mm = <b>100</b></span></li><li><span>Linhas: 900 mm ÷ 6 mm = <b>150</b> numa grade quadrada. Com fileiras alternadas (hexagonal), as linhas ficam mais juntas: 900 ÷ (6 × 0,87) ≈ <b>172</b></span></li><li><span>Total: 100 × 150 = <b>15.000</b> (quadrada) ou 100 × 172 ≈ <b>17.200</b> (alternada)</span></li></ul>
+        <p>Para um rosto ficar reconhecível, ele precisa ocupar algumas dezenas de pontos de largura. Não quer fazer a conta na mão? A calculadora faz isso e ainda mostra ponto máximo, profundidade e tempo de máquina.</p>
+        <a class="cta" href="#calculadora" style="margin-top:14px">Calcular para o meu quadro →</a></div>
     </section>
 
     <section class="sec" id="metodo-a">
@@ -540,6 +555,15 @@ footer nav a{color:#fff;font-weight:600;text-decoration:none;font-family:Montser
   document.querySelectorAll('a[download]').forEach(a => a.addEventListener("click", () => { try { gtag("event", "file_download", {file_name: "manual-halftone-liberty.pdf"}); } catch (_) {} }));
 })();
 
+
+/* rótulos das tabelas para o modo cartão no celular */
+document.querySelectorAll(".tbl table").forEach(t => {
+  const heads = [...t.querySelectorAll("thead th")].map(th => th.textContent.trim());
+  t.querySelectorAll("tbody tr").forEach(tr => [...tr.children].forEach((td, i) => {
+    td.dataset.label = heads[i] || "";
+    if (td.textContent.trim().length > 28) td.classList.add("long");
+  }));
+});
 /* calculadora de halftone */
 (() => {
   const $ = id => document.getElementById(id);
