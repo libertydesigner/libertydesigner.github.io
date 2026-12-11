@@ -123,6 +123,8 @@ main{max-width:1100px;margin:0 auto;padding:6px 0 30px}
 .pet-group::after{content:"";flex:1;height:1px;background:#E6D6AE}
 .prod-foot{padding:10px 14px 14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .prod-foot .order{flex:1;min-width:150px}
+.prod-foot .pz-btn{flex:1;min-width:150px;width:auto;padding:9px 8px}
+.meta .pz-btn{margin-top:-2px}
 .prod-foot small{width:100%;font-size:11px;color:var(--muted)}
 @media(min-width:800px){.pet-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 4px;align-items:start}}
 
@@ -201,6 +203,7 @@ footer .sitefoot p{font-size:13px}
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-GC5BE2B4PH"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-GC5BE2B4PH');</script>
 <script src="/assets/track.js" defer></script>
+<script src="/assets/personalize.js" defer></script>
 </head>
 <body>
 
@@ -227,7 +230,7 @@ footer .sitefoot p{font-size:13px}
     <h2>How to order</h2>
     <div class="steps">
       <div class="step"><b>1</b><span>Find a piece you love</span><small>Tap any photo to see it up close</small></div>
-      <div class="step"><b>2</b><span>Tap "Order"</span><small>By text or WhatsApp — we get the photo &amp; code automatically</small></div>
+      <div class="step"><b>2</b><span>Tap "Order" or "Personalize"</span><small>Add your name, logo or idea — sent by text or WhatsApp</small></div>
       <div class="step"><b>3</b><span>We make it, you pick up</span><small>We confirm size &amp; details · pay at pickup, cash or Zelle</small></div>
     </div>
   </div>
@@ -355,6 +358,7 @@ const LINES = [
 const $ = (s, el=document) => el.querySelector(s);
 const esc = (s) => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const zoomIcon = '<span class="zoom-hint" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></svg></span>';
+const penIcon = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>';
 const waIcon = '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg>';
 
 function photo(code, name, cls="", label=code, pill=true){
@@ -379,6 +383,7 @@ visible.forEach(line => {
         </div>
         <div class="prod-foot">
           <a class="order" href="${waLink(`Hi! I'd like to order ${p.code} – ${p.name}.\nDesign (A, B or C): \n${itemUrl(p.code)}`)}" target="_blank" rel="noopener">${waIcon} Order ${esc(p.code)}</a>
+          <button type="button" class="pz-btn" data-personalize data-code="${esc(p.code)}" data-name="${esc(p.name)}" data-designs="A,B,C">${penIcon} Personalize</button>
           ${p.nums===false?"":`<small>Photos with numbers? Send the code + number, e.g. ${esc(p.code)}-B2</small>`}
         </div>
       </article>`; }).join("") + `</div>`;
@@ -387,7 +392,8 @@ visible.forEach(line => {
       <article class="card" id="item-${esc(code)}">
         ${photo(code, name, line.wide ? "contain" : "")}
         <div class="meta"><h3>${esc(name)}</h3>
-          <a class="order" href="${waLink(orderMsg(code, name))}" target="_blank" rel="noopener">${waIcon} Order ${esc(code)}</a></div>
+          <a class="order" href="${waLink(orderMsg(code, name))}" target="_blank" rel="noopener">${waIcon} Order ${esc(code)}</a>
+          <button type="button" class="pz-btn" data-personalize data-code="${esc(code)}" data-name="${esc(name)}">${penIcon} Personalize</button></div>
       </article>`).join("") + `</div>`;
   }
   main.insertAdjacentHTML("beforeend", `
@@ -395,7 +401,7 @@ visible.forEach(line => {
       <div class="band"><h2>${esc(line.name)}</h2><img src="/assets/logo.png" alt=""></div>
       ${(line.intro || line.size) ? `<div class="line-head">${line.intro?`<p>${esc(line.intro)}</p>`:""}${line.size?`<span class="size">${esc(line.size)}</span>`:""}</div>` : ""}
       ${line.custom ? `<div class="made-note"><b>Every piece is made to order.</b> These photos show past projects and styles — wood, colors, size and details can change to fit your idea, so your piece won't be an exact copy of the photo.</div>` : `<p class="vary">Handmade to order — wood, grain and colors may vary, making each piece one of a kind.</p>`}
-      ${line.custom ? `<div class="custom-cta"><b>If you can imagine it, we can make it.</b><span>Send us your idea, a photo or a sketch — we'll create a free design for you.</span><a href="${waLink("Hi! I have a custom idea I'd like to talk about.")}" target="_blank" rel="noopener">Send my idea</a></div>` : ""}
+      ${line.custom ? `<div class="custom-cta"><b>If you can imagine it, we can make it.</b><span>Send us your idea, a photo or a sketch — we'll create a free design for you.</span><a href="#" data-personalize>Send my idea</a></div>` : ""}
       ${body}
     </section>`);
 });
